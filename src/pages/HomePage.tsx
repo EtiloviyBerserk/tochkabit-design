@@ -89,20 +89,34 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
 
     <section className="pl-wrap pl-directions" id="directions" aria-labelledby="directions-title">
       <div className="pl-center-heading"><h2 id="directions-title">Один сервис.<br/>Разные возможности.</h2><p>Криптовалюта и рубли. В нужном вам направлении.</p></div>
-      <div className="pl-pair-cards pl-brand-cards">
-        <article className="pl-direction-card pl-ruble-card">
-          <div className="pl-payment-brand"><img src="/assets/brands/sbp-official.svg" alt="Система быстрых платежей — СБП" width="178" height="86" loading="lazy"/><span>Рублёвые расчёты через СБП</span></div>
-          <div><h3>Рубли через СБП</h3><p>Покупайте криптовалюту за рубли или получайте рубли на свой счёт.</p><a className="pl-text-link" href="/buy-usdt">Выбрать направление <ArrowUpRight size={20}/></a></div>
+      <div className="pl-bank-trust-grid">
+        <article className="pl-bank-card">
+          <div className="pl-bank-brand"><img src="/assets/brands/sbp-official.svg" alt="Система быстрых платежей — СБП" width="145" height="70" loading="lazy"/><span>Рубли через СБП</span></div>
+          <h3>Зачисление по СБП</h3>
+          <div className="pl-bank-speed"><strong>10</strong><span>секунд<small>Целевой срок зачисления</small></span></div>
+          <div className="pl-bank-phone-scene" aria-label="Иллюстрация демонстрационного зачисления через СБП">
+            <div className="pl-bank-phone"><div className="pl-bank-phone-island"/><div className="pl-bank-phone-status"><span>9:41</span><span>••• ▰</span></div>
+              <div className="pl-bank-phone-brand"><img src="/brand/mark.svg" alt=""/>tochkabit.</div>
+              <div className="pl-bank-phone-check"><Check size={29}/></div><strong>Рубли зачислены</strong><p>На ваш счёт через СБП</p>
+              <div className="pl-bank-phone-receipt"><img src="/assets/brands/sbp-official-mark.svg" alt=""/><span>Зачисление<small>Демонстрация интерфейса</small></span><Check size={17}/></div>
+              <span className="pl-bank-phone-home"/>
+            </div>
+          </div>
+          <p className="pl-bank-description">Получайте рубли на свой счёт — без поиска контрагента и P2P-ордеров.</p>
+          <a className="pl-button pl-bank-action" href="/sell-usdt">Получить рубли через СБП <ArrowUpRight size={19}/></a>
+          <p className="pl-bank-disclosure">10 секунд — целевой срок после подтверждения выплаты. Фактический срок зависит от банка. В демоверсии переводы не выполняются.</p>
         </article>
-        <article className="pl-direction-card pl-network-card">
-          <div><h3>Ваша валюта.<br/>Нужная сеть.</h3><p>Выберите сеть, которую поддерживает ваш кошелёк.</p></div>
-          <ul className="pl-currency-list" aria-label="Поддерживаемые валюты и сети">{[
-            {code:'usdt',name:'Tether',networks:'TRC-20 · ERC-20'},
-            {code:'btc',name:'Bitcoin',networks:'Bitcoin'},
-            {code:'eth',name:'Ethereum',networks:'Ethereum'},
-            {code:'ton',name:'Toncoin',networks:'TON'},
-          ].map(item=><li key={item.code}><AssetIcon code={item.code}/><span><strong>{item.code.toUpperCase()}</strong><small>{item.name}</small></span><span>{item.networks}</span></li>)}</ul>
-          <a className="pl-text-link" href="#networks">Разобраться в сетях <ArrowUpRight size={20}/></a>
+        <article className="pl-trust-card">
+          <span className="pl-trust-eyebrow"><ShieldCheck size={17}/> Принципы безопасности</span>
+          <h3>Обмен с вниманием<br/>к безопасности</h3>
+          <p className="pl-trust-intro">Персональные данные, проверка личности и происхождение средств.</p>
+          <div className="pl-trust-items">{[
+            {Icon:FileCheck2,title:'152-ФЗ',label:'Персональные данные',copy:'Политика обработки, цели и условия использования данных.',href:'/#/documents/privacy'},
+            {Icon:Fingerprint,title:'KYC/AML',label:'Личность и операции',copy:'Проверка клиента и правила противодействия незаконным операциям.',href:'/#/documents/aml'},
+            {Icon:ShieldCheck,title:'Чистая криптовалюта',label:'Происхождение средств',copy:'Концепция KYT-проверки адресов и оценки рисков перед обменом.',href:'/#/documents/kyc-kyt'},
+          ].map(({Icon,title,label,copy,href})=><a href={href} className="pl-trust-item" key={title}><span className="pl-trust-item-icon"><Icon size={24} strokeWidth={1.5}/></span><div><span>{label}</span><h4>{title}</h4><p>{copy}</p></div><ArrowUpRight size={17}/></a>)}</div>
+          <a className="pl-text-link pl-trust-action" href="/#/documents/kyc-kyt">Как устроены проверки <ArrowUpRight size={19}/></a>
+          <p className="pl-bank-disclosure">Концепция рабочей версии. Документы — проекты; реальные KYC/AML/KYT-проверки в демо не выполняются.</p>
         </article>
       </div>
     </section>
