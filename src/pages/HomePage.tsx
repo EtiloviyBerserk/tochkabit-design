@@ -91,14 +91,13 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
       <div className="pl-center-heading"><h2 id="directions-title">Один сервис.<br/>Разные возможности.</h2><p>Криптовалюта и рубли. В нужном вам направлении.</p></div>
       <div className="pl-bank-trust-grid">
         <article className="pl-bank-card">
-          <div className="pl-bank-brand"><img src="/assets/brands/sbp-official.svg" alt="Система быстрых платежей — СБП" width="145" height="70" loading="lazy"/><span>Рубли через СБП</span></div>
+          <div className="pl-bank-brand"><img src="/assets/brands/sbp-official.svg" alt="Система быстрых платежей — СБП" width="145" height="70" loading="lazy"/></div>
           <h3>Зачисление по СБП</h3>
           <div className="pl-bank-speed"><strong>10</strong><span>секунд<small>Целевой срок зачисления</small></span></div>
           <div className="pl-bank-phone-scene">
             <img className="pl-bank-phone-mockup" src="/images/tochkabit/sbp-transfer-phone-restored-v2.png" alt="Макап телефона: способ перевода, выбран СБП" width="1613" height="975" loading="lazy"/>
           </div>
           <p className="pl-bank-description">Получайте рубли на свой счёт — без поиска контрагента и P2P-ордеров.</p>
-          <a className="pl-button pl-bank-action" href="/sell-usdt">Получить рубли через СБП <ArrowUpRight size={19}/></a>
           <p className="pl-bank-disclosure">10 секунд — целевой срок после подтверждения выплаты. Фактический срок зависит от банка. В демоверсии переводы не выполняются.</p>
         </article>
         <article className="pl-trust-card">
