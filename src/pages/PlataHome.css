@@ -112,6 +112,16 @@
 .plata-home .home-news{padding-block:40px 95px}
 .plata-home .news-heading h2{font-size:52px;font-weight:500;letter-spacing:-1.5px}
 .plata-home .news-entry{box-shadow:none}
+.plata-home .news-preview{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.plata-home .news-preview-list{display:contents}
+.plata-home .news-preview .news-entry{display:flex;flex-direction:column;gap:0;padding:0}
+.plata-home .news-preview .news-cover{margin:0;border-radius:0}
+.plata-home .news-preview .news-cover img{width:100%;height:auto;min-height:0;aspect-ratio:3 / 2;object-fit:cover}
+.plata-home .news-preview .news-copy{display:flex;flex:1;flex-direction:column;padding:24px}
+.plata-home .news-preview .news-entry h3{font-size:23px;line-height:1.25;letter-spacing:-.7px;margin:16px 0 12px}
+.plata-home .news-preview .news-entry p{font-size:15px;line-height:1.6}
+.plata-home .news-preview .news-read{margin-top:auto;padding-top:24px}
+@media(max-width:800px){.plata-home .news-preview{grid-template-columns:1fr;gap:24px}.plata-home .news-preview .news-cover img{aspect-ratio:2 / 1}}
 .plata-home .pl-faq{padding-block:70px 100px;max-width:1000px}
 .plata-home .pl-faq>h2{margin-bottom:45px}
 .pl-faq details{border-bottom:1px solid #d9dee7}
