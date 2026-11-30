@@ -38,3 +38,7 @@
 The blue hero contains one calculator next to the title, stacked immediately below the short title on mobile. No promotional pill appears before the title. Calculator uses a flat white surface, underline tabs, thin separators and blue action; financial logic is unchanged. Expanded currency menus escape the hero clipping boundary.
 
 Functional cards use clean currency brand icons and official unmodified SBP assets, documented in public/assets/brands/SOURCES.md. The requested service differentiators are P2P-free exchange, quick online verification and official exchange under the service terms. No guaranteed review time, licensing status or protection from bank restrictions is claimed.
+
+### SBP coin edit
+
+`public/images/tochkabit/plata-fee-sbp.webp` replaces the fee-section image. Built-in image_gen precise-object-edit: replace only the emblem on the left rear Tether coin with the official multicoloured SBP symbol, projected onto the metal face; preserve foreground Bitcoin, right Tether/Ethereum, camera, pale background and empty centre. Reference: original image plus official SBP mark documented in brand SOURCES.md. Original asset retained.
