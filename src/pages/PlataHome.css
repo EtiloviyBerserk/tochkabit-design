@@ -219,46 +219,45 @@
 
 /* SBP speed and security principles: two product cards in the banking style. */
 .plata-home .pl-bank-trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:stretch}
-.plata-home :is(.pl-bank-card,.pl-trust-card){background:#fff;border-radius:32px;padding:36px;min-width:0;overflow:hidden;display:flex;flex-direction:column}
-.plata-home .pl-bank-brand{display:flex;gap:22px;align-items:center;margin-bottom:28px}
-.plata-home .pl-bank-brand img{width:145px;height:70px;object-fit:contain;object-position:left center}
-.plata-home .pl-bank-card h3{font-size:32px;line-height:1.15;letter-spacing:-1px;margin:0 0 18px;font-weight:500}
-.plata-home .pl-bank-speed{display:flex;align-items:center;gap:17px;color:#2463ec;margin-bottom:8px}
-.plata-home .pl-bank-speed>strong{font-size:88px;font-weight:500;line-height:1;letter-spacing:-5px}
+.plata-home :is(.pl-bank-card,.pl-trust-card){background:#fff;border-radius:30px;padding:30px;min-width:0;overflow:hidden;display:flex;flex-direction:column}
+.plata-home .pl-bank-brand{display:flex;gap:22px;align-items:center;margin-bottom:20px}
+.plata-home .pl-bank-brand img{width:110px;height:50px;object-fit:contain;object-position:left center}
+.plata-home .pl-bank-card h3{font-size:30px;line-height:1.15;letter-spacing:-1px;margin:0 0 16px;font-weight:500}
+.plata-home .pl-bank-visual{display:flex;flex-direction:column;gap:15px;margin:0;min-width:0}
+.plata-home .pl-bank-speed{display:flex;align-items:center;gap:15px;color:#2463ec;margin:0;align-self:flex-start}
+.plata-home .pl-bank-speed>strong{font-size:72px;font-weight:500;line-height:1;letter-spacing:-4px}
 .plata-home .pl-bank-speed>span{font-size:25px;line-height:1.3}
 .plata-home .pl-bank-speed small{display:block;font-size:11px;color:#65738a;margin-top:5px}
-.plata-home .pl-bank-phone-scene{position:relative;aspect-ratio:1454/800;overflow:hidden;margin:4px -36px 0;background:#fff}
-.plata-home .pl-bank-phone-mockup{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-.plata-home .pl-bank-card .pl-bank-description{font-size:15px;line-height:1.65;margin:22px 0;color:#65738a;max-width:none}
+.plata-home .pl-bank-phone-scene{position:relative;aspect-ratio:686/460;width:100%;min-width:0;border-radius:26px;overflow:hidden;overflow:clip;margin:0;background:#f5f8ff;mask-image:linear-gradient(#000 0%,#000 90%,transparent 100%)}
+.plata-home .pl-bank-phone-mockup{position:absolute;left:-10%;top:-12%;display:block;width:120%;max-width:none;height:auto}
+.plata-home .pl-bank-card .pl-bank-description{font-size:14px;line-height:1.65;margin:14px 0 0;color:#65738a;max-width:none}
 .plata-home :is(.pl-bank-card,.pl-trust-card) .pl-bank-disclosure{font-size:12px;line-height:1.6;color:#65738a;margin:15px 0 0;max-width:none}
-.plata-home .pl-trust-eyebrow{display:flex;align-items:center;gap:8px;color:#476cad;font-size:11px;line-height:1.5;letter-spacing:.02em;margin:8px 0 25px}
-.plata-home .pl-trust-card h3{font-size:35px;line-height:1.15;font-weight:500;letter-spacing:-1.1px;margin:0 0 18px}
-.plata-home .pl-trust-card .pl-trust-intro{font-size:15px;line-height:1.65;color:#65738a;margin:0 0 24px;max-width:410px}
-.plata-home .pl-trust-items{display:grid;gap:0;margin-bottom:26px}
-.plata-home .pl-trust-item{display:flex;gap:16px;align-items:start;border-top:1px solid #e6ecf4;padding:24px 0;color:inherit;transition:color .15s}
+.plata-home .pl-trust-eyebrow{display:flex;align-items:center;gap:8px;color:#476cad;font-size:11px;line-height:1.5;letter-spacing:.02em;margin:8px 0 20px}
+.plata-home .pl-trust-card h3{font-size:31px;line-height:1.15;font-weight:500;letter-spacing:-1.1px;margin:0 0 16px}
+.plata-home .pl-trust-card .pl-trust-intro{font-size:15px;line-height:1.65;color:#65738a;margin:0 0 20px;max-width:410px}
+.plata-home .pl-trust-items{display:grid;grid-auto-rows:1fr;gap:0;margin-bottom:22px;flex:1}
+.plata-home .pl-trust-item{display:flex;gap:16px;align-items:center;border-top:1px solid #e6ecf4;padding:18px 0;color:inherit;transition:color .15s}
 .plata-home .pl-trust-item:last-child{border-bottom:1px solid #e6ecf4}
 .plata-home .pl-trust-item:hover h4{color:#2463ec}
 .plata-home .pl-trust-item-icon{width:48px;height:48px;border-radius:15px;background:#edf3ff;color:#4d79cd;display:grid;place-items:center;flex-shrink:0}
 .plata-home .pl-trust-item>div{min-width:0}
 .plata-home .pl-trust-item>div>span{font-size:10px;color:#65738a;letter-spacing:.01em}
-.plata-home .pl-trust-item h4{font-size:22px;line-height:1.2;font-weight:500;letter-spacing:-.4px;margin:6px 0 9px}
+.plata-home .pl-trust-item h4{font-size:22px;line-height:1.2;font-weight:500;letter-spacing:-.4px;margin:0 0 8px}
 .plata-home .pl-trust-item p{font-size:12px;line-height:1.65;margin:0;color:#65738a;max-width:none}
-.plata-home .pl-trust-item>svg{color:#819ac3;flex-shrink:0;margin-left:auto;margin-top:18px}
-.plata-home .pl-trust-action{font-size:15px;align-self:flex-start;margin-top:auto}
+.plata-home .pl-trust-item>svg{color:#819ac3;flex-shrink:0;margin-left:auto;margin-top:0}
+.plata-home .pl-trust-action{font-size:15px;align-self:flex-start;margin-top:0}
 @media(max-width:1100px){
  .plata-home :is(.pl-bank-card,.pl-trust-card){padding:28px;border-radius:28px}
  .plata-home .pl-bank-brand{gap:12px}
  .plata-home .pl-bank-brand img{width:120px}
  .plata-home .pl-trust-card h3{font-size:29px}
  .plata-home .pl-bank-card h3{font-size:28px}
- .plata-home .pl-bank-phone-scene{margin-inline:-28px}
  .plata-home .pl-trust-item{gap:12px}
  .plata-home .pl-trust-item h4{font-size:19px}
 }
 @media(max-width:760px){
  .plata-home .pl-bank-trust-grid{grid-template-columns:1fr;gap:20px}
  .plata-home :is(.pl-bank-card,.pl-trust-card){padding:26px}
- .plata-home .pl-bank-phone-scene{margin-inline:-26px}
  .plata-home .pl-bank-brand{margin-bottom:24px}
  .plata-home .pl-bank-speed>strong{font-size:78px}
  .plata-home .pl-trust-item h4{font-size:20px}
@@ -268,10 +267,15 @@
 @media(max-width:359px){
  .plata-home :is(.pl-bank-card,.pl-trust-card){padding:23px}
  .plata-home .pl-bank-brand img{width:105px;height:54px}
- .plata-home .pl-bank-phone-scene{margin-inline:-23px}
  .plata-home .pl-trust-item-icon{width:39px;height:39px;border-radius:12px}
  .plata-home .pl-trust-card h3{font-size:27px}
  .plata-home .pl-trust-item h4{font-size:19px}
  .plata-home .pl-bank-card h3{font-size:26px}
  .plata-home .pl-bank-speed>span{font-size:22px}
 }
+
+
+.plata-home .pl-bank-card>.pl-bank-disclosure{margin-top:auto;padding-top:14px}
+@media(max-width:1100px){.plata-home .pl-bank-brand img{width:110px;height:50px}.plata-home .pl-bank-speed>strong{font-size:68px}.plata-home .pl-bank-speed>span{font-size:22px}}
+@media(max-width:760px){.plata-home .pl-bank-visual{gap:14px}.plata-home .pl-bank-phone-scene{border-radius:23px}.plata-home .pl-bank-speed>strong{font-size:68px}}
+@media(max-width:359px){.plata-home .pl-bank-brand img{width:105px;height:50px}.plata-home .pl-bank-speed>strong{font-size:62px}.plata-home .pl-bank-speed small{font-size:10px}.plata-home .pl-bank-phone-scene{border-radius:21px}}

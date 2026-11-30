@@ -93,9 +93,11 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
         <article className="pl-bank-card">
           <div className="pl-bank-brand"><img src="/assets/brands/sbp-official.svg" alt="Система быстрых платежей — СБП" width="145" height="70" loading="lazy"/></div>
           <h3>Зачисление по СБП</h3>
+          <div className="pl-bank-visual">
           <div className="pl-bank-speed"><strong>10</strong><span>секунд<small>Целевой срок зачисления</small></span></div>
           <div className="pl-bank-phone-scene">
-            <img className="pl-bank-phone-mockup" src="/images/tochkabit/sbp-transfer-phone-restored-v2.png" alt="Макап телефона: способ перевода, выбран СБП" width="1613" height="975" loading="lazy"/>
+            <img className="pl-bank-phone-mockup" src="/images/tochkabit/sbp-transfer-phone-full-v3.png" alt="Верх телефона с целым верхним краем: выбран перевод через СБП" width="1024" height="1536" loading="lazy"/>
+          </div>
           </div>
           <p className="pl-bank-description">Получайте рубли на свой счёт — без поиска контрагента и P2P-ордеров.</p>
           <p className="pl-bank-disclosure">10 секунд — целевой срок после подтверждения выплаты. Фактический срок зависит от банка. В демоверсии переводы не выполняются.</p>
@@ -108,7 +110,7 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
             {Icon:FileCheck2,title:'152-ФЗ',label:'Персональные данные',copy:'Политика обработки, цели и условия использования данных.',href:'/#/documents/privacy'},
             {Icon:Fingerprint,title:'KYC/AML',label:'Личность и операции',copy:'Проверка клиента и правила противодействия незаконным операциям.',href:'/#/documents/aml'},
             {Icon:ShieldCheck,title:'Чистая криптовалюта',label:'Происхождение средств',copy:'Концепция KYT-проверки адресов и оценки рисков перед обменом.',href:'/#/documents/kyc-kyt'},
-          ].map(({Icon,title,label,copy,href})=><a href={href} className="pl-trust-item" key={title}><span className="pl-trust-item-icon"><Icon size={24} strokeWidth={1.5}/></span><div><span>{label}</span><h4>{title}</h4><p>{copy}</p></div><ArrowUpRight size={17}/></a>)}</div>
+          ].map(({Icon,title,copy,href})=><a href={href} className="pl-trust-item" key={title}><span className="pl-trust-item-icon"><Icon size={24} strokeWidth={1.5}/></span><div><h4>{title}</h4><p>{copy}</p></div><ArrowUpRight size={17}/></a>)}</div>
           <a className="pl-text-link pl-trust-action" href="/#/documents/kyc-kyt">Как устроены проверки <ArrowUpRight size={19}/></a>
           <p className="pl-bank-disclosure">Концепция рабочей версии. Документы — проекты; реальные KYC/AML/KYT-проверки в демо не выполняются.</p>
         </article>
