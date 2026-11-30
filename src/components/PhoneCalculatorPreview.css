@@ -1,0 +1,4 @@
+.phone-calculator-preview{min-height:780px!important;background:#fff!important;padding:22px 16px 30px;color:#151922;overflow:hidden}
+.phone-calculator-brand{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:600;letter-spacing:-1px;margin:0 8px 22px}
+.phone-calculator-brand img{width:27px;height:27px}
+.phone-calculator-preview .exchange-card{box-shadow:none!important;border-radius:24px!important;padding:20px!important}

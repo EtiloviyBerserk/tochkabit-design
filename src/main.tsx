@@ -3,8 +3,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { PhoneCalculatorPreview } from './components/PhoneCalculatorPreview'
 import { startMetrika } from './metrika.ts'
-const stopMetrika = startMetrika()
+const phonePreview = new URLSearchParams(window.location.search).get('phone-preview') === '1'
+const stopMetrika = phonePreview ? () => {} : startMetrika()
 if (import.meta.hot) import.meta.hot.dispose(stopMetrika)
 import './theme.css'
 import './design-system.css'
@@ -12,11 +14,11 @@ import './plata-system.css'
 import './pages/PlataPages.css'
 import { startTrafficTracking } from './traffic.ts'
 
-const stopTrafficTracking = startTrafficTracking()
+const stopTrafficTracking = phonePreview ? () => {} : startTrafficTracking()
 if (import.meta.hot) import.meta.hot.dispose(stopTrafficTracking)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MaintenanceProvider><App /></MaintenanceProvider>
+    <MaintenanceProvider>{phonePreview ? <PhoneCalculatorPreview /> : <App />}</MaintenanceProvider>
   </StrictMode>,
 )
