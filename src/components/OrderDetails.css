@@ -1,0 +1,23 @@
+.order-details { margin-top: 28px; padding: 30px; border: 1px solid var(--border); border-radius: 24px; background: var(--theme-panel, white); }
+.order-details-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.order-details h2 { font-size: 27px; letter-spacing: -.8px; }
+.order-details-heading > span { font-size: 12px; color: var(--muted); }
+.order-reference { display: flex; align-items: center; gap: 14px; font-size: 13px; color: var(--muted); margin: 18px 0 30px; overflow-wrap: anywhere; }
+.order-reference button { background: var(--theme-accent-soft, #edf2ff); color: var(--blue); padding: 9px; display: grid; place-items: center; border-radius: 9px; }
+.order-details-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.order-details h3 { font-size: 19px; font-weight: 500; margin-bottom: 20px; letter-spacing: -.4px; }
+.order-details dl { margin: 0; }
+.order-details dl > div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid var(--border); font-size: 13px; }
+.order-details dt { color: var(--muted); }
+.order-details dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.order-details p, .order-details small { font-size: 12px; color: var(--muted); line-height: 1.8; margin-top: 20px; }
+.order-details small { display: block; margin-top: 10px; }
+.order-timeline { list-style: none; padding: 0; margin: 0; }
+.order-timeline li { position: relative; padding: 0 0 23px 22px; border-left: 1px solid var(--theme-border, #dce4f1); display: flex; flex-direction: column; gap: 7px; }
+.order-timeline li::before { content: ''; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--blue-fill, var(--blue)); left: -4px; top: 6px; }
+.order-timeline li:last-child { border: 0; }
+.order-timeline strong { font-size: 14px; font-weight: 500; }
+.order-timeline time { font-size: 12px; color: var(--muted); }
+.order-details .button { margin-top: 22px; }
+.order-copy-status { color: var(--blue) !important; }
+@media(max-width:700px) { .order-details { padding: 24px 20px; } .order-details-heading { align-items: start; flex-direction: column; gap: 12px; } .order-details-columns { grid-template-columns: 1fr; gap: 30px; } }

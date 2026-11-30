@@ -1,0 +1,82 @@
+.ved-page { padding-top: 32px; }
+.ved-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.ved-intro { padding: 28px 0; }
+.ved-intro h1 { font-size: clamp(42px, 4.5vw, 62px); line-height: 1.07; letter-spacing: -2.8px; font-weight: 500; }
+.ved-intro h1 > span { color: var(--blue); }
+.ved-intro > p { font-size: 17px; line-height: 1.8; color: var(--muted); max-width: 420px; margin: 28px 0 40px; }
+.ved-minimum { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 24px 0; max-width: 420px; }
+.ved-minimum > span { font-size: 13px; color: var(--muted); }
+.ved-minimum strong { display: block; font-weight: 500; font-size: 48px; letter-spacing: -2px; line-height: 1.3; margin: 8px 0; }
+.ved-minimum strong span { color: var(--blue); font-size: 26px; letter-spacing: -1px; }
+.ved-minimum p { font-size: 14px; color: var(--muted); }
+.ved-intro-link { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; font-size: 14px; color: var(--blue); }
+.ved-form-card { padding: 32px; border: 1px solid var(--border); border-radius: 26px; background: var(--theme-panel, white); box-shadow: 0 12px 45px #18203906; min-width: 0; }
+.ved-form-card h2 { font-size: 27px; letter-spacing: -.8px; }
+.ved-form-intro { font-size: 14px; color: var(--muted); line-height: 1.7; margin: 12px 0 26px; }
+.ved-fields { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+.ved-fields:disabled { opacity: .7; }
+.ved-fields label:not(.ved-consent) { display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+.ved-fields input:not([type=checkbox]), .ved-fields textarea { width: 100%; font-size: 15px; padding: 15px; }
+.ved-fields textarea { resize: vertical; min-height: 90px; }
+.ved-amount-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.ved-fields #ved-amount { font-size: 23px; letter-spacing: -.5px; padding: 10px 15px; }
+.ved-fields .topic-trigger { font-size: 14px; min-height: 55px; padding: 14px; }
+.ved-fields .topic-field > span { font-size: 13px; }
+.form-picker .topic-menu { max-height: 270px; overflow-y: auto; overscroll-behavior: contain; }
+.ved-rate-note { font-size: 12px; line-height: 1.7; color: var(--muted); margin-top: -10px; }
+.ved-rate-note span { display: block; margin-top: 4px; }
+.ved-rate-note a, .ved-consent a { text-decoration: underline; text-underline-offset: 3px; }
+.ved-rate-note button { background: transparent; padding: 0; font: inherit; color: var(--blue); text-decoration: underline; }
+.ved-rate-note.is-error { color: var(--theme-error, #b54747); }
+.ved-contact-block > span { font-size: 13px; }
+.ved-contact-switch { display: flex; gap: 4px; padding: 4px; margin: 10px 0; border-radius: 10px; background: var(--surface); }
+.ved-contact-switch button { flex: 1; padding: 10px; background: transparent; color: var(--muted); font-size: 13px; border-radius: 7px; }
+.ved-contact-switch button[aria-pressed=true] { background: var(--theme-panel, white); color: var(--blue); box-shadow: 0 2px 8px #1820390a; }
+.ved-phone { display: flex; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; }
+.ved-phone > label { padding-left: 15px; font-size: 15px !important; cursor: text; }
+.ved-phone input { border: 0 !important; background: transparent !important; }
+.ved-phone:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.ved-phone input:focus-visible { outline: 0; }
+.ved-optional { font-size: 11px; color: var(--muted); }
+.ved-consent { display: flex; align-items: flex-start; gap: 10px; font-size: 11px; line-height: 1.7; color: var(--muted); }
+.ved-consent input { width: 16px; height: 16px; margin: 2px 0 0; flex-shrink: 0; accent-color: var(--blue); }
+.ved-submit { width: 100%; }
+.ved-caption { font-size: 11px; line-height: 1.75; color: var(--muted); }
+.ved-submit:disabled { opacity: .5; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ved-success > svg { color: var(--blue); margin-bottom: 24px; }
+.ved-success > p { font-size: 15px; color: var(--muted); line-height: 1.8; margin: 20px 0; }
+.ved-success > p strong { color: var(--ink); font-weight: 500; overflow-wrap: anywhere; }
+.ved-success dl { margin: 26px 0; }
+.ved-success dl > div { display: flex; justify-content: space-between; gap: 24px; padding: 16px 0; border-top: 1px solid var(--border); font-size: 13px; }
+.ved-success dt { color: var(--muted); }
+.ved-success dd { margin: 0; text-align: right; overflow-wrap: anywhere; max-width: 65%; }
+.ved-process { display: grid; grid-template-columns: 1fr 1.35fr; gap: 70px; }
+.ved-process > div > p { font-size: 14px; line-height: 1.8; color: var(--muted); margin-top: 20px; max-width: 300px; }
+.ved-process ol { list-style: none; margin: 0; padding: 0; }
+.ved-process li { display: flex; gap: 26px; padding: 24px 0; border-top: 1px solid var(--border); }
+.ved-process li > span { color: var(--blue); font-size: 14px; padding-top: 3px; }
+.ved-process h3 { font-size: 22px; font-weight: 500; letter-spacing: -.6px; }
+.ved-process li p { font-size: 14px; color: var(--muted); line-height: 1.8; margin-top: 10px; }
+.ved-documents { display: grid; grid-template-columns: .75fr 1.3fr auto; align-items: start; gap: 35px; background: var(--theme-panel, #edf0f6); border-radius: 23px; padding: 32px; margin-top: 60px; }
+.ved-documents h2 { font-size: 24px; letter-spacing: -.7px; }
+.ved-documents p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.ved-documents a { display: inline-flex; align-items: center; gap: 10px; color: var(--blue); font-size: 13px; white-space: nowrap; }
+@media (max-width: 1000px) { .ved-layout { gap: 32px; } .ved-form-card { padding: 25px; } .ved-intro > p { font-size: 15px; } .ved-documents { grid-template-columns: 1fr 1.5fr; } .ved-documents a { grid-column: 2; } }
+@media (max-width: 750px) {
+  .ved-layout { grid-template-columns: 1fr; gap: 24px; }
+  .ved-intro { padding: 0; }
+  .ved-intro h1 { font-size: 42px; letter-spacing: -1.9px; }
+  .ved-intro h1 br { display: none; }
+  .ved-intro h1 > span { display: block; }
+  .ved-intro > p { max-width: 540px; margin: 20px 0 24px; }
+  .ved-minimum { max-width: none; padding: 18px 0; }
+  .ved-minimum strong { font-size: 36px; margin: 4px 0; }
+  .ved-intro-link { margin-top: 20px; }
+  .ved-process { grid-template-columns: 1fr; gap: 25px; }
+  .ved-process h2 br { display: none; }
+  .ved-process > div > p { max-width: none; margin-top: 14px; }
+  .ved-documents { grid-template-columns: 1fr; gap: 18px; padding: 25px; margin-top: 40px; }
+  .ved-documents a { grid-column: 1; }
+}
+@media (max-width: 400px) { .ved-form-card { padding: 24px 20px; } .ved-form-card h2 { font-size: 24px; } .ved-amount-row { grid-template-columns: 1fr; } .ved-intro h1 { font-size: 36px; } }

@@ -1,0 +1,11 @@
+.topic-field { position: relative; display: flex; flex-direction: column; gap: 9px; }
+.topic-field > span { font-size: 12px; }
+.topic-trigger { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; border: 1px solid var(--theme-border, #e5e8ef); border-radius: 10px; background: var(--surface); color: var(--ink); padding: 13px; font-size: 12px; text-align: left; }
+.topic-trigger > svg { color: var(--theme-text-muted, #788399); transition: transform .2s; }
+.topic-trigger[aria-expanded="true"] { border-color: var(--blue); }
+.topic-trigger[aria-expanded="true"] > svg { transform: rotate(180deg); }
+.topic-menu { position: absolute; top: calc(100% + 7px); left: 0; right: 0; z-index: 30; padding: 7px; background: var(--theme-panel, white); border: 1px solid var(--theme-border, #e2e7f0); border-radius: 14px; box-shadow: 0 12px 35px #1b36771c; }
+.topic-menu button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; padding: 11px 12px; border-radius: 8px; background: transparent; text-align: left; font-size: 13px; }
+.topic-menu button.is-highlighted { background: var(--theme-hover, #f2f5fb); }
+.topic-menu button[aria-selected="true"] { background: var(--theme-accent-soft, #eaf0ff); color: var(--blue); }
+.contact-form-card:has(.topic-menu) { overflow: visible; }

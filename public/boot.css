@@ -1,0 +1,15 @@
+html { background: #fff; }
+html[data-theme="dark"] { background: #191b20; color-scheme: dark; }
+#app-loading-status, #app-load-failure { display: none; }
+html.app-loading #root { display: none; }
+html.app-loading #app-loading-status {
+  display: flex; min-height: 100svh; align-items: center; justify-content: center;
+  flex-direction: column; gap: 16px; color: #7b8090; background: #fff;
+  font: 16px/1.5 Inter, system-ui, sans-serif;
+}
+html[data-theme="dark"].app-loading #app-loading-status { background: #191b20; color: #aeb5c5; }
+#app-loading-status svg { width: 30px; height: 30px; color: #3468f5; }
+html.app-load-failed #app-load-failure {
+  display: block; margin: 24px auto; padding: 16px 24px; max-width: 1200px;
+  font: 16px/1.6 Inter, system-ui, sans-serif;
+}

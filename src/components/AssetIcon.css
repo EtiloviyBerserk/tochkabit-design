@@ -1,0 +1,9 @@
+.asset-icon { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; vertical-align: middle; }
+.asset-icon img, .asset-icon > svg { display: block; width: 62%; height: 62%; object-fit: contain; }
+.asset-icon-usdt { background: #def3ee; }
+.asset-icon-btc { background: #fff0dc; }
+.asset-icon-eth { background: #eaf0ff; }
+.asset-icon-ton { background: #e2f2fc; }
+.asset-icon-usdc { background: #e4efff; }
+.asset-icon-rub { background: #e2e9fa; color: #5275bd; }
+.asset-icon-large { width: 64px; height: 64px; }

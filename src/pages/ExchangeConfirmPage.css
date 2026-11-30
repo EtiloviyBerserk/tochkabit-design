@@ -1,0 +1,20 @@
+.exchange-confirm-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: start; }
+.exchange-confirm-form { background: var(--theme-panel, white); padding: 32px; border: 1px solid var(--border); border-radius: 24px; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.exchange-confirm-form h2, .exchange-confirm-summary h2 { font-size: 25px; letter-spacing: -.7px; }
+.exchange-confirm-form > p { font-size: 14px; color: var(--muted); line-height: 1.8; }
+.exchange-confirm-phone { display: block; font-size: 12px; }
+.exchange-confirm-phone > div { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding-left: 14px; margin-top: 10px; }
+.exchange-confirm-phone input:not(#exchange-amount) { border: 0; outline: 0; background: transparent; flex: 1; width: 0; padding-left: 0; }
+.exchange-confirm-phone > div:focus-within { outline: 2px solid var(--blue); outline-offset: 3px; }
+.exchange-confirm-owner { font-size: 12px !important; }
+.exchange-confirm-summary { background: var(--surface); border-radius: 24px; padding: 32px; display: flex; flex-direction: column; min-width: 0; }
+.exchange-confirm-summary h2 { margin-bottom: 28px; }
+.exchange-confirm-summary > span { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.exchange-confirm-summary > strong { font-size: 32px; font-weight: 500; letter-spacing: -.9px; overflow-wrap: anywhere; }
+.exchange-confirm-summary > small { color: var(--muted); font-size: 12px; margin: 7px 0 26px; }
+.exchange-confirm-summary dl { padding-top: 20px; border-top: 1px solid var(--border); margin: 0; display: grid; gap: 16px; }
+.exchange-confirm-summary dl > div { display: flex; justify-content: space-between; gap: 20px; font-size: 12px; line-height: 1.7; }
+.exchange-confirm-summary dt { color: var(--muted); }
+.exchange-confirm-summary dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.exchange-confirm-verified { color: var(--theme-success, #237146); display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+@media(max-width:800px) { .exchange-confirm-layout { grid-template-columns: 1fr; } .exchange-confirm-summary { grid-row: 1; } .exchange-confirm-form, .exchange-confirm-summary { padding: 24px; } }

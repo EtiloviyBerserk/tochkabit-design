@@ -1,0 +1,31 @@
+.account-verification-card { display: flex; align-items: center; gap: 20px; border: 1px solid var(--border); background: var(--theme-panel, white); border-radius: 22px; padding: 26px; margin-bottom: 24px; }
+.account-verification-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--theme-accent-soft, #edf2ff); color: var(--blue); flex-shrink: 0; }
+.account-verification-card > div { flex: 1; min-width: 0; }
+.account-verification-card h2 { font-size: 24px; letter-spacing: -.7px; margin-bottom: 10px; }
+.account-verification-card p { font-size: 13px; color: var(--muted); line-height: 1.75; max-width: 450px; }
+.account-verification-status { display: block; font-size: 12px; color: var(--blue); margin-top: 10px; }
+.account-verification-card .button { flex-shrink: 0; font-size: 12px; }
+.account-verification-panel { border: 1px solid var(--border); border-radius: 24px; padding: 30px; background: var(--theme-panel, white); }
+.account-verification-panel-heading { display: flex; gap: 18px; align-items: start; margin-bottom: 30px; }
+.account-verification-panel-heading > svg { color: var(--blue); flex-shrink: 0; }
+.account-verification-panel h2 { font-size: 28px; letter-spacing: -.8px; }
+.account-verification-panel p { font-size: 14px; color: var(--muted); line-height: 1.8; margin: 14px 0; }
+.account-verification-panel h3 { font-size: 23px; font-weight: 500; letter-spacing: -.5px; }
+.account-verification-panel .notice { margin-bottom: 28px; }
+.account-verification-panel form { max-width: 550px; }
+.account-verification-phone { display: block; font-size: 13px; }
+.account-verification-phone > div { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding-left: 15px; max-width: 360px; margin-top: 10px; }
+.account-verification-phone > div:focus-within { outline: 2px solid var(--blue); outline-offset: 3px; }
+.account-verification-phone input:not(#exchange-amount) { border: 0; background: transparent; width: 0; flex: 1; padding-left: 0; outline: none; }
+.account-verification-consent { display: flex; gap: 12px; align-items: start; font-size: 12px; line-height: 1.8; color: var(--muted); margin: 24px 0; }
+.account-verification-consent input { flex-shrink: 0; margin-top: 5px; accent-color: var(--blue); }
+.account-verification-consent a { color: var(--blue); }
+.account-verification-test-step > svg { color: var(--blue); margin-bottom: 16px; }
+.account-verification-panel iframe { border: 0; width: 100%; }
+@media (max-width:1100px) { .account-verification-card { flex-wrap: wrap; } .account-verification-card > div { flex-basis: calc(100% - 80px); } .account-verification-card .button { margin-left: 72px; } }
+@media (max-width:600px) { .account-verification-card, .account-verification-panel { padding: 22px; } .account-verification-icon { display: none; } .account-verification-card .button { margin-left: 0; width: 100%; } .account-verification-card > div { flex-basis: 100%; } .account-verification-panel h2 { font-size: 24px; } .account-verification-panel-heading { gap: 12px; } }
+.account-identity-verification { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 10px; line-height: 1.6; color: var(--muted); text-align: center; }
+.account-identity-verification.is-verified { color: var(--theme-success, #237146); background: var(--theme-success-bg, #e9f4ed); padding: 6px 9px; border-radius: 8px; }
+.account-verification-icon.is-verified { background: var(--theme-success-bg, #e9f4ed); color: var(--theme-success, #237146); }
+.account-verification-status.is-verified { color: var(--theme-success, #237146); }
+.account-verification-test-step > .verification-success-check { color: var(--theme-success, #237146); }

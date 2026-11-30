@@ -1,0 +1,62 @@
+:root { color-scheme: light; }
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --theme-text: #f1f2f5;
+  --theme-text-muted: #afb6c5;
+  --theme-panel: #25282f;
+  --theme-hover: #343d50;
+  --theme-accent-soft: #253451;
+  --theme-border: #3a404b;
+  --theme-success-bg: #203b30;
+  --theme-success: #8ad7b0;
+  --theme-warning-bg: #3b3025;
+  --theme-warning: #edc887;
+  --theme-error: #ffaaaa;
+  --ink: #f1f2f5;
+  --muted: #afb6c5;
+  --blue: #7da4ff;
+  --dark: #21242b;
+  --surface: #2e323b;
+  --blue-fill: #356df3;
+  --border: #3a404b;
+  color: var(--ink);
+  background: #191b20;
+}
+.theme-toggle { width: 42px; height: 42px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); display: grid; place-items: center; flex-shrink: 0; margin-right: -26px; color: var(--ink); }
+.theme-toggle:hover { background: var(--theme-accent-soft, #edf2ff); }
+html[data-theme="dark"] ::selection { background: #385993; color: white; }
+html[data-theme="dark"] .dialog { background: var(--theme-panel); }
+html[data-theme="dark"] :is(.site-header, .site-footer) .brand { color: white; }
+html[data-theme="dark"] :is(.site-header, .site-footer) .brand-mark { filter: grayscale(1) brightness(0) invert(1); }
+html[data-theme="dark"] :is(.site-header, .site-footer) .brand-dot { color: white; }
+/* Solid brand areas retain their white lettering and the original blue. */
+html[data-theme="dark"] :is(.button-primary, .benefit-fee, .bento-account, .mobile-sbp, .trust-panel, .account-welcome, .news-filters button[aria-pressed="true"]) { background: #356df3; color: white; }
+html[data-theme="dark"] .button-primary:hover { background: #477df8; }
+html[data-theme="dark"] .mobile-device-tile { background: #22252d; }
+html[data-theme="dark"] .mobile-profile { background: var(--surface); }
+html[data-theme="dark"] .mobile-assets { border-color: var(--border); }
+html[data-theme="dark"] .mobile-assets :is(h3,p) { color: var(--ink); }
+html[data-theme="dark"] .mobile-assets p { color: var(--muted); }
+html[data-theme="dark"] .mobile-coin { border-color: var(--surface); }
+html[data-theme="dark"] .exchange-step-number { background: #191b20; }
+html[data-theme="dark"] .exchange-steps::before,
+html[data-theme="dark"] .exchange-step:not(:last-child)::before { background: var(--border); }
+html[data-theme="dark"] :is(input, textarea, select) { color: var(--ink); }
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder { color: #969faf; opacity: 1; }
+html[data-theme="dark"] .news-cover { background: #dce5f7; }
+@media (max-width: 1100px) { .theme-toggle { margin-right: -12px; } }
+@media (max-width: 700px) { .theme-toggle { width: 38px; height: 38px; border-radius: 10px; margin-right: 0; } }
+
+html[data-theme="dark"] .exchange-switch button { border-color: var(--theme-panel); }
+html[data-theme="dark"] .hero-currencies > span:first-child { background: var(--surface); border-color: var(--border); }
+@media (max-width: 700px) { .theme-toggle { margin-left: auto; } .header-account { margin-left: 0; } }
+
+html[data-theme="dark"] .phone-screen { background: var(--theme-panel); }
+html[data-theme="dark"] .phone-status { color: white; }
+html[data-theme="dark"] .phone-brand { border-color: var(--border); }
+html[data-theme="dark"] .phone-brand .brand { color: white; }
+html[data-theme="dark"] .phone-brand .brand-mark { filter: grayscale(1) brightness(0) invert(1); }
+html[data-theme="dark"] .phone-brand .brand-dot { color: white; }
+html[data-theme="dark"] .phone-home,
+html[data-theme="dark"] .phone-battery::before { background: white; }

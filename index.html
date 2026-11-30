@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="tochkabit — предварительный расчёт обмена криптовалют. Понятный расчёт суммы, выбор сети и прозрачная структура комиссий."
+    />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#141726" />
+    <script src="/boot.js"></script>
+    <link rel="stylesheet" href="/boot.css" />
+    <title>tochkabit — обмен криптовалют</title>
+  </head>
+  <body>
+    <div id="app-loading-status" role="status" aria-live="polite"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="11" height="11" rx="3" fill="currentColor"/><rect x="19" y="2" width="11" height="11" rx="3" fill="currentColor"/><circle cx="7.5" cy="24.5" r="3.5" fill="currentColor"/><rect x="19" y="19" width="11" height="11" rx="3" fill="currentColor"/></svg><span>Загружаем tochkabit…</span></div>
+    <div id="app-load-failure" role="status">Не удалось загрузить интерфейс. Доступна текстовая версия. <a href="/">Обновить страницу</a></div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
