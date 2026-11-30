@@ -79,7 +79,7 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
 
     <section className="pl-fee" aria-labelledby="fee-title">
       <img src="/images/tochkabit/plata-fee-sbp-centered.webp" alt="" loading="lazy" width="1672" height="941"/>
-      <div className="pl-wrap pl-fee-copy"><strong>{fee}%</strong><h2 id="fee-title">Больше ясности.<br/><span>Меньше комиссий.</span></h2><p>Комиссия сервиса — {fee}%. Сетевую комиссию<br className="pl-desktop-break"/> и сумму к получению показываем в расчёте.</p><a className="pl-button" href="#exchange">Рассчитать обмен</a></div>
+      <div className="pl-wrap pl-fee-copy"><h2 id="fee-title">Безопасный обмен<br/><span>Без лишних комиссий</span><br/>Простая верификация</h2><p>Комиссия сервиса — {fee}%. Сетевую комиссию<br className="pl-desktop-break"/> и сумму к получению показываем в расчёте.</p><a className="pl-button" href="#exchange">Рассчитать обмен</a></div>
     </section>
 
     <section className="pl-wrap pl-exchange-section pl-process-explainer" id="how" aria-labelledby="exchange-section-title">
