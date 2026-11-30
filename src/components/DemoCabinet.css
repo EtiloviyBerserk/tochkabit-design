@@ -1,0 +1,117 @@
+/* Public design preview: deliberately isolated from the live service. */
+.plata-ui .demo-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;line-height:1.4;letter-spacing:.025em;font-weight:500;color:#48608b;background:#e9f0ff;padding:5px 9px;border-radius:7px}
+.plata-ui.is-plata-page .exchange-order-link{transition:border-color .18s,background .18s;gap:20px}
+.plata-ui.is-plata-page .exchange-order-link:hover{border-color:#9cb8f5;background:#f9fbff}
+.plata-ui.is-plata-page .exchange-order-link>div{min-width:0}
+.plata-ui.is-plata-page .exchange-order-link strong{font-size:17px;line-height:1.6;font-weight:500;overflow-wrap:anywhere}
+.plata-ui.is-plata-page .exchange-order-link small{color:#718098;line-height:1.7}
+.plata-ui.is-plata-page .exchange-status{display:inline-flex;align-items:center;gap:7px;justify-content:center;font-size:11px;line-height:1.5;border-radius:20px;padding:8px 12px;font-weight:500;white-space:normal;text-align:center;flex-shrink:0;background:#edf2fb;color:#496080}
+.plata-ui.is-plata-page .exchange-status.status-completed{background:#e9f7ef;color:#24744a}
+.plata-ui.is-plata-page .exchange-status:is(.status-awaiting_payment,.status-under_review){background:#fff4dd;color:#85611a}
+.plata-ui.is-plata-page .exchange-status.status-processing{background:#e8eeff;color:#345ac6}
+.plata-ui.is-plata-page .exchange-status:is(.status-verification_rejected,.status-verification_declined){background:#ffefed;color:#a5463c}
+.plata-ui.is-plata-page .exchange-page-heading .demo-label{color:#e8efff;background:#ffffff1c;margin-bottom:13px}
+.plata-ui.is-plata-page .demo-order-page .exchange-page-heading h1{font-size:36px;letter-spacing:-1px}
+.plata-ui.is-plata-page .demo-order-state{padding:42px;background:#fff;border-radius:27px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.plata-ui.is-plata-page .demo-order-state h2{font-size:30px;line-height:1.17;font-weight:500;letter-spacing:-.8px;margin:24px 0 14px;color:#182136}
+.plata-ui.is-plata-page .demo-order-state>p{font-size:16px;line-height:1.75;color:#738097;margin:0 0 28px;max-width:510px}
+.plata-ui .demo-order-state-icon{width:72px;height:72px;background:#edf3ff;border-radius:24px;display:grid;place-items:center;color:#2d5be6}
+.plata-ui .state-completed .demo-order-state-icon{background:#e9f7ef;color:#24744a}
+.plata-ui :is(.state-verification_declined,.state-verification_rejected) .demo-order-state-icon{background:#fff2ed;color:#b6683f}
+.plata-ui .demo-order-delivered{padding:23px 26px;border-radius:19px;background:#f0f8f3;display:flex;flex-direction:column;gap:8px;align-self:stretch;margin-bottom:26px;color:#24744a}
+.plata-ui .demo-order-delivered span{font-size:12px}
+.plata-ui .demo-order-delivered strong{font-size:32px;letter-spacing:-.8px;font-weight:500}
+.plata-ui .demo-order-delivered small{font-size:12px}
+.plata-ui .demo-order-disclaimer{font-size:11px;line-height:1.6;color:#8090a8;margin-top:20px}
+.plata-ui .demo-order-examples{margin:24px 0 0;border:1px dashed #cbd7e9;border-radius:18px;padding:18px 22px;color:#62728b;font-size:13px}
+.plata-ui .demo-order-examples summary{cursor:pointer}
+.plata-ui .demo-order-examples nav{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+.plata-ui .demo-order-examples a{padding:12px;background:#fff;border-radius:9px;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#476081}
+.plata-ui .demo-order-examples a[aria-current]{background:#e8efff;color:#2155d8}
+.plata-ui.is-plata-page .demo-kyc{background:#fff;border-radius:27px;overflow:hidden;min-width:0}
+.plata-ui .demo-kyc-topline{padding:24px 32px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #edf0f6;font-size:12px;color:#687891}
+.plata-ui .demo-kyc-topline>span:first-child{display:flex;gap:8px;align-items:center}
+.plata-ui .demo-kyc-content{max-width:600px;padding:34px 40px 30px;margin:0 auto}
+.plata-ui .demo-kyc-content h2{font-size:30px;line-height:1.2;font-weight:500;letter-spacing:-.8px;margin:0 0 16px;color:#172136;outline:none}
+.plata-ui .demo-kyc-content h2:focus-visible{outline:2px solid #85a8ff;outline-offset:5px;border-radius:4px}
+.plata-ui .demo-kyc-lead{font-size:15px;line-height:1.75;color:#728098;margin:0 0 26px}
+.plata-ui .demo-kyc-checklist{display:grid;gap:0;margin:12px 0 26px}
+.plata-ui .demo-kyc-checklist>div{display:flex;gap:15px;align-items:center;padding:18px 0;border-bottom:1px solid #edf0f6}
+.plata-ui .demo-kyc-checklist>div>span{width:48px;height:48px;display:grid;place-items:center;flex-shrink:0;background:#f0f4ff;color:#3968d8;border-radius:15px}
+.plata-ui .demo-kyc-checklist>div>svg{margin-left:auto;color:#abc0e5;flex-shrink:0}
+.plata-ui .demo-kyc-checklist strong{font-weight:500;font-size:15px;color:#1a2540}
+.plata-ui .demo-kyc-checklist p{margin:4px 0 0;font-size:12px;line-height:1.5;color:#7b889f}
+.plata-ui .demo-kyc-privacy{display:flex;gap:11px;padding:17px;background:#f5f7fc;border-radius:15px;margin:0 0 25px;color:#73809a}
+.plata-ui .demo-kyc-privacy>svg{color:#5878b4;flex-shrink:0;margin-top:2px}
+.plata-ui .demo-kyc-privacy p{font-size:12px;line-height:1.65;margin:0}
+.plata-ui .demo-kyc-content>.button{width:100%;min-height:52px;justify-content:center;font-size:14px}
+.plata-ui .demo-kyc-note{color:#8591a6;font-size:12px;line-height:1.6;margin:15px 0 22px}
+.plata-ui .demo-phone-field{display:flex;flex-direction:column;font-size:12px;color:#6b7a92;gap:10px}
+.plata-ui.is-plata-page .demo-phone-field input{background:#f5f7fb;border:1px solid #e0e7f2;border-radius:13px;min-height:58px;padding:16px 18px;font-size:20px;color:#34476b;width:100%;font-family:inherit}
+.plata-ui .demo-kyc-progress{list-style:none;display:flex;margin:0;padding:24px 32px 0;gap:15px;justify-content:center}
+.plata-ui .demo-kyc-progress li{display:flex;align-items:center;gap:7px;font-size:11px;color:#95a0b3;flex:1;max-width:170px}
+.plata-ui .demo-kyc-progress li:after{content:'';height:1px;background:#e1e7f1;flex:1;margin-left:6px}
+.plata-ui .demo-kyc-progress li:last-child:after{display:none}
+.plata-ui .demo-kyc-progress li>span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#f0f3f9;flex-shrink:0}
+.plata-ui .demo-kyc-progress .active{color:#275bd4}
+.plata-ui .demo-kyc-progress .active>span{background:#285fe3;color:#fff;box-shadow:0 0 0 4px #eef3ff}
+.plata-ui .demo-kyc-progress .done>span{background:#eaf5ef;color:#39815a}
+.plata-ui .demo-kyc-text-button{border:0;background:none;display:flex;justify-content:center;align-items:center;gap:6px;padding:14px 0 0;margin:0 auto;color:#7383a0;font:inherit;font-size:12px;min-height:44px;cursor:pointer}
+.plata-ui .demo-document{background:linear-gradient(135deg,#f1f5fc,#e4edfc);border:1px solid #d9e3f2;border-radius:17px;padding:24px;margin:15px 0;color:#7893c0;max-width:380px;width:100%;justify-self:center}
+.plata-ui .demo-document-caption{font-size:9px;letter-spacing:2px;display:block;margin-bottom:20px}
+.plata-ui .demo-document-body{display:flex;gap:24px;align-items:center}
+.plata-ui .demo-document-body>span{width:75px;height:90px;background:#d9e4f6;display:grid;place-items:center;border-radius:8px}
+.plata-ui .demo-document-body>div{flex:1;display:grid;gap:12px}
+.plata-ui .demo-document i{display:block;height:5px;background:#c1cfe5;border-radius:4px}
+.plata-ui .demo-document i:nth-child(even){width:70%}
+.plata-ui .demo-document b{margin-top:20px;display:flex;gap:6px;align-items:center;font-size:11px;font-weight:500;color:#3a805e}
+.plata-ui .demo-document.ready{border-color:#a4cdb6}
+.plata-ui .demo-kyc-photo-hints{display:flex;flex-wrap:wrap;gap:8px 14px;color:#68829e;font-size:10px;margin:18px 0 28px}
+.plata-ui .demo-kyc-photo-hints span{display:flex;gap:4px;align-items:center}
+.plata-ui .demo-face-frame{border-radius:24px;background:radial-gradient(ellipse at 50% 45%,#edf4ff,#f5f7fc);height:245px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;margin:12px 0 26px;color:#7997c9}
+.plata-ui .demo-face-frame>div{border:2px dashed #9eb7de;border-radius:45%;width:130px;height:165px;display:grid;place-items:center}
+.plata-ui .demo-face-frame.ready>div{border-style:solid;border-color:#8bbda2;color:#699f81}
+.plata-ui .demo-face-frame>span{display:flex;gap:6px;align-items:center;font-size:11px;color:#39815a}
+.plata-ui .demo-kyc-result-icon{display:grid;place-items:center;width:80px;height:80px;margin:0 0 28px;background:#eef3ff;color:#3b66ce;border-radius:25px}
+.plata-ui .demo-kyc-result-icon.success{background:#e8f6ee;color:#37835b}
+.plata-ui .demo-kyc-result-icon.retry{background:#fff4e8;color:#b17a36}
+.plata-ui .demo-kyc-collected{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:25px}
+.plata-ui .demo-kyc-collected span{display:flex;gap:5px;align-items:center;background:#eff7f2;color:#548064;border-radius:8px;font-size:11px;padding:9px 11px}
+.plata-ui .demo-kyc-preview-controls{padding:18px 30px;border-top:1px solid #edf0f6;color:#8b97aa;font-size:11px}
+.plata-ui .demo-kyc-preview-controls summary{cursor:pointer}
+.plata-ui .demo-kyc-preview-controls>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+.plata-ui .demo-kyc-preview-controls button{border:1px solid #dfe7f3;border-radius:8px;background:#f7f9fd;color:#62789d;min-height:36px;padding:8px 12px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px}
+@media(max-width:850px){.plata-ui.is-plata-page .demo-order-state{padding:30px}.plata-ui.is-plata-page .demo-order-page .exchange-page-heading h1{font-size:30px}}
+@media(max-width:600px){
+ .plata-ui.is-plata-page .exchange-order-link{align-items:flex-start;flex-direction:column;gap:13px}
+ .plata-ui.is-plata-page .exchange-order-link strong{font-size:16px}
+ .plata-ui.is-plata-page .demo-order-page .exchange-page-heading h1{font-size:27px;overflow-wrap:anywhere}
+ .plata-ui.is-plata-page .demo-order-state{padding:25px}
+ .plata-ui.is-plata-page .demo-order-state h2{font-size:26px}
+ .plata-ui.is-plata-page .demo-order-state>p{font-size:14px}
+ .plata-ui .demo-order-delivered strong{font-size:28px}
+ .plata-ui .demo-order-examples nav{grid-template-columns:1fr}
+ .plata-ui .demo-kyc-content{padding:26px 24px}
+ .plata-ui .demo-kyc-content h2{font-size:26px}
+ .plata-ui .demo-kyc-lead{font-size:14px}
+ .plata-ui .demo-kyc-topline{padding:19px 24px}
+ .plata-ui .demo-kyc-progress{padding:24px 22px 0;gap:10px}
+ .plata-ui .demo-kyc-progress li{font-size:10px;gap:5px}
+ .plata-ui .demo-kyc-progress li:after{margin-left:0}
+ .plata-ui .demo-document{padding:19px}
+ .plata-ui .demo-kyc-preview-controls{padding:18px 24px}
+ .plata-ui .demo-kyc-content>.button{font-size:12px;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){.plata-ui.is-plata-page .exchange-order-link{transition:none}}
+
+/* Keep mobile tasks in view, rather than spending the first screen on navigation. */
+.plata-ui.is-plata-page .account-mobile-nav{display:none}
+.plata-ui.is-plata-page .order-list-toolbar>div{max-width:100%;flex-wrap:wrap}
+@media(max-width:600px){
+ .plata-ui.is-plata-page .account-sidebar .account-mobile-nav{display:flex;flex-direction:column;gap:8px;font-size:11px;color:#7b88a0}
+ .plata-ui.is-plata-page .account-mobile-nav select{width:100%;min-height:44px;border-radius:12px;background:#f4f7fd;border:1px solid #dfe7f3;padding:10px 12px;font:inherit;font-size:13px;color:#31578f}
+ .plata-ui.is-plata-page .account-sidebar nav[aria-label="Разделы кабинета"],.plata-ui.is-plata-page .account-sidebar>.logout-button,.plata-ui.is-plata-page .account-sidebar>p,.plata-ui.is-plata-page .account-identity>.tag{display:none}
+ .plata-ui.is-plata-page .account-sidebar .account-identity{padding:0 0 14px;margin-bottom:14px}
+ .plata-ui.is-plata-page .account-shell{gap:20px}
+ .plata-ui.is-plata-page .order-list-toolbar button{flex:1 1 40%;font-size:11px}
+}

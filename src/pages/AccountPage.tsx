@@ -98,9 +98,10 @@ export function AccountPage({
             <span className="tag">Личный аккаунт</span>
             <span className={`account-identity-verification${accountVerified ? " is-verified" : ""}`} role="status">
               {accountVerified && <BadgeCheck size={17} />}
-              {verification.error ? "Статус проверки недоступен" : !verification.data ? "Проверяем статус…" : accountVerified ? verification.data.testVerified && verification.data.testPreviewAvailable ? "Аккаунт верифицирован · тест" : "Аккаунт верифицирован" : verification.data.status === "pending" ? "На проверке" : "Не верифицирован"}
+              {verification.error ? "Статус проверки недоступен" : !verification.data ? "Проверяем статус…" : accountVerified ? verification.data.testVerified && verification.data.testPreviewAvailable ? "Аккаунт верифицирован · тест" : "Верифицирован · демо" : verification.data.status === "pending" ? "На проверке" : "Не верифицирован"}
             </span>
           </div>
+          <label className="account-mobile-nav">Раздел кабинета<select aria-label="Раздел кабинета" value={current[0]} onChange={event=>{window.location.hash=event.target.value;}}>{tabs.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
           <nav aria-label="Разделы кабинета">
             {tabs.map(([href, label, Icon]) => (
               <a

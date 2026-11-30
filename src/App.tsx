@@ -33,7 +33,7 @@ const navigation = [
   ["/partners", "Партнёрам"],
 ];
 export default function App() {
-  const route = useHashRoute();
+  const route = useHashRoute().split("?")[0];
   useLayoutEffect(() => { window.dispatchEvent(new Event("tochkabit:ready")); }, []);
   useEffect(() => { captureReferral(); }, []);
   const pageRef = useRef<HTMLDivElement>(null);

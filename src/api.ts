@@ -1,4 +1,6 @@
 /** Read-only in-browser fixtures. No fetch, cookies, credentials or server writes. */
+import { demoOrders } from './demo-orders.ts';
+import { getDemoVerification } from './demo-verification.ts';
 import { news } from './news.ts';
 import { MAINTENANCE_SECTIONS } from './maintenance-policy.ts';
 export class ApiError extends Error {
@@ -12,8 +14,13 @@ export async function api<T>(path:string,method='GET',_body?:unknown):Promise<T>
   if(path==='/maintenance') value={sections:Object.fromEntries(Object.keys(MAINTENANCE_SECTIONS).map(key=>[key,false])),message:'',version:1,updatedAt:null};
   else if(path==='/auth/me') value={user:{id:'demo-design-user',name:'Демо-профиль',email:'design@example.test',createdAt:'2026-11-01T09:00:00.000Z'}};
   else if(path==='/quotes') value={quotes:[]};
-  else if(path==='/exchanges') value={orders:[]};
-  else if(path==='/account/verification') value={status:'required',reason:'',verificationAvailable:false,testPreviewAvailable:false,testVerified:false};
+  else if(path==='/exchanges') value={orders:demoOrders};
+  else if(path.startsWith('/exchanges/')) {
+    const order=demoOrders.find(item=>path===`/exchanges/${item.id}`);
+    if(!order) throw new ApiError(404,'Демонстрационный обмен не найден.');
+    value={order};
+  }
+  else if(path==='/account/verification') value=getDemoVerification();
   else if(path==='/account/mfa') value={enabled:false,available:false,recoveryCodesRemaining:0};
   else if(path==='/account/security') value={sessions:[],events:[]};
   else if(path==='/account/referrals') value={pendingMinor:'0',activeInvitedCount:0,exchangeCount:0,completedExchangeCount:0,code:'design-demo',alias:null,invitedCount:0,earnedMinor:'0',availableMinor:'0',withdrawalsEnabled:false,withdrawalRequestsEnabled:false,withdrawalRequests:[],currency:'RUB',referralPercent:0,referralBasis:'service_fee'};
