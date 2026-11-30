@@ -1,6 +1,9 @@
+import {createDemoFlow} from './demo-flow';
+import {DemoFlowPage} from './pages/DemoFlowPage';
+import type {MarketSnapshot} from './market-rates';
 import {MaintenanceBoundary} from './components/Maintenance';
 import {routeMaintenance} from './maintenance-policy';
-import { metrikaGoal, markExchangeForAnalytics } from "./metrika";
+import { metrikaGoal } from "./metrika";
 import { DirectionPage } from "./pages/DirectionPage";
 import { COMMERCIAL_PAGES } from "./commercial-pages";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -56,11 +59,10 @@ export default function App() {
   });
   const clearPending = () => { setPending(null); try { sessionStorage.removeItem("tochkabit:exchange-draft"); } catch { /* Optional non-sensitive draft. */ } };
   const createOrder = async (input: ConfirmedExchangeInput) => {
-    const { order } = await api<{ order: { id: string; testAccountVerified?: boolean; testPreviewAvailable?: boolean } }>("/exchanges", "POST", input);
-    metrikaGoal("exchange_confirmed", order.id);
-    markExchangeForAnalytics(order.id);
+    const market=await api<MarketSnapshot>('/market/rates');
+    const flow=createDemoFlow(input,market);
     clearPending();
-    window.location.assign(`/#/exchange/${order.testAccountVerified && order.testPreviewAvailable ? "test-verified/" : ""}${order.id}`);
+    window.location.assign(`/#/exchange/flow/${flow.id}`);
   };
   const saveQuote = async (input: QuoteInput) => {
     metrikaGoal("exchange_start");
@@ -105,6 +107,8 @@ export default function App() {
           else if (!route.startsWith("/exchange/")) window.location.assign("#/account");
         }}
       />
+    ) : route.startsWith("/exchange/flow/") ? (
+      <DemoFlowPage key={route} flowId={route.slice("/exchange/flow/".length)} />
     ) : route === "/exchange/confirm" ? (
       <ExchangeConfirmPage draft={pending} onConfirm={createOrder} />
     ) : route.startsWith("/exchange/test-verified/") ? (
@@ -185,7 +189,7 @@ export default function App() {
         Перейти к содержимому
       </a>
       <p className="launch-banner">
-        Дизайн-превью TochkaBit · Кабинет открыт без входа. Профиль и курсы демонстрационные; заявки и платежи отключены.
+        Дизайн-превью TochkaBit · Кабинет открыт без входа. Профиль и курсы демонстрационные; реальные заявки и платежи отключены.
       </p>
       <header className="site-header">
         <div className="container header-inner">

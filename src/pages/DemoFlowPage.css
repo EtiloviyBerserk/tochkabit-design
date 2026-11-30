@@ -1,0 +1,61 @@
+.plata-ui .flow-main{min-width:0}
+.plata-ui.is-plata-page .flow-panel{background:#fff;border-radius:27px;padding:38px;min-width:0}
+.plata-ui .flow-panel h2{font-size:29px;letter-spacing:-.7px;line-height:1.2;font-weight:500;margin:23px 0 15px;color:#172136;outline:none}
+.plata-ui .flow-panel>p{font-size:14px;line-height:1.75;color:#748197;margin:0 0 24px}
+.plata-ui .flow-icon{display:grid;place-items:center;background:#eef3ff;border-radius:23px;color:#3968d8;width:68px;height:68px}
+.plata-ui .flow-icon-success{background:#e8f7ed;color:#30845a}
+.plata-ui .flow-panel>.button{width:100%;justify-content:center;font-size:14px;min-height:52px;white-space:normal}
+.plata-ui .flow-payment-total{padding:20px 24px;background:#f3f6fc;border-radius:17px;display:flex;flex-direction:column;gap:8px;margin:22px 0}
+.plata-ui .flow-payment-total span{font-size:12px;color:#74839c}
+.plata-ui .flow-payment-total strong{font-size:32px;font-weight:500;letter-spacing:-1px;color:#1b2d50}
+.plata-ui .flow-qr-placeholder{display:flex;align-items:center;gap:20px;padding:22px;border:1px dashed #bccde8;border-radius:17px;color:#7090c5}
+.plata-ui .flow-qr-placeholder>svg{flex-shrink:0}
+.plata-ui .flow-qr-placeholder strong{font-size:13px;font-weight:500;display:block;color:#506b98;margin-bottom:7px}
+.plata-ui .flow-qr-placeholder span{display:block;font-size:11px;line-height:1.6;color:#8b98ae}
+.plata-ui .flow-instructions{color:#6d7d95;font-size:12px;line-height:1.75;padding-left:19px;margin:25px 0}
+.plata-ui .flow-instructions li{padding-left:5px;margin-bottom:10px}
+.plata-ui .flow-bank-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #edf0f6;padding-bottom:24px}
+.plata-ui .flow-bank-header>span:first-child{display:flex;align-items:center;gap:8px;font-size:14px;color:#2f4774}
+.plata-ui .flow-bank-amount{display:flex;align-items:center;flex-direction:column;gap:11px;padding:30px 10px}
+.plata-ui .flow-bank-amount span{font-size:12px;color:#8090a8}
+.plata-ui .flow-bank-amount strong{font-size:42px;color:#173769;font-weight:500;letter-spacing:-1.5px;overflow-wrap:anywhere;max-width:100%}
+.plata-ui .flow-bank-amount small{color:#8394af;font-size:12px}
+.plata-ui .flow-bank-details{margin:0 0 30px;padding:20px;border-radius:16px;background:#f5f7fc}
+.plata-ui .flow-bank-details>div{display:flex;justify-content:space-between;gap:18px;padding:9px 0;font-size:12px}
+.plata-ui .flow-bank-details dt{color:#8290a6}
+.plata-ui .flow-bank-details dd{color:#3e557a;margin:0;text-align:right}
+.plata-ui .flow-wallet-credit{display:flex;align-items:center;gap:18px;background:#eef8f2;border:1px solid #d9eee2;border-radius:21px;padding:25px;margin:26px 0;color:#41845f}
+.plata-ui .flow-wallet-credit>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+.plata-ui .flow-wallet-credit span{font-size:12px}
+.plata-ui .flow-wallet-credit strong{font-size:29px;font-weight:500;letter-spacing:-.7px;overflow-wrap:anywhere}
+.plata-ui .flow-wallet-credit small{font-size:11px;line-height:1.5;color:#7d9c88}
+.plata-ui .flow-wallet-credit>svg{flex-shrink:0}
+.plata-ui .flow-wallet-credit>svg:last-child{margin-left:auto}
+.plata-ui .flow-panel>.flow-receipt-note{font-size:12px;color:#91a0b4}
+.plata-ui .flow-processing{height:4px;background:#e6edfa;overflow:hidden;border-radius:10px;margin:30px 0}
+.plata-ui .flow-processing i{display:block;background:#3e69e1;height:100%;width:35%;animation:flow-process 1.5s ease-in-out infinite}
+@keyframes flow-process{from{transform:translateX(-100%)}to{transform:translateX(390%)}}
+.plata-ui .flow-destination{display:flex;align-items:center;gap:18px;background:#f3f6fc;border-radius:17px;padding:23px;margin:24px 0;color:#5776ac}
+.plata-ui .flow-destination div{display:flex;flex-direction:column;min-width:0;gap:8px}
+.plata-ui .flow-destination strong{font-size:15px;font-weight:500;color:#344d78}
+.plata-ui .flow-destination span{font-size:12px;line-height:1.5;color:#8391a7}
+.plata-ui .flow-destination code{font-size:10px;color:#98a4b8;overflow-wrap:anywhere}
+.plata-ui.is-plata-page .flow-page .exchange-summary{order:initial}
+.plata-ui.is-plata-page .flow-page .exchange-page-heading h1{font-size:35px}
+@media(max-width:650px){
+ .plata-ui.is-plata-page .flow-panel{padding:25px}
+ .plata-ui .flow-panel h2{font-size:25px}
+ .plata-ui .flow-panel>p{font-size:13px}
+ .plata-ui .flow-wallet-credit{padding:20px;gap:10px}
+ .plata-ui .flow-wallet-credit>svg:first-child{display:none}
+ .plata-ui .flow-wallet-credit strong{font-size:25px}
+ .plata-ui .flow-bank-amount strong{font-size:35px}
+ .plata-ui .flow-bank-details{padding:15px}
+ .plata-ui .flow-qr-placeholder{padding:19px;gap:13px}
+ .plata-ui .flow-qr-placeholder>svg{width:30px}
+ .plata-ui.is-plata-page .flow-page .exchange-page-heading h1{font-size:28px}
+ .plata-ui .flow-panel>.button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.plata-ui .flow-processing i{animation:none;width:100%}}
+
+.plata-ui .flow-panel h2,.plata-ui .flow-page #demo-kyc-title{scroll-margin-top:115px}

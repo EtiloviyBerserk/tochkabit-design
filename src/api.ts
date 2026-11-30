@@ -1,4 +1,5 @@
 /** Read-only in-browser fixtures. No fetch, cookies, credentials or server writes. */
+import { getDemoFlows } from './demo-flow.ts';
 import { demoOrders } from './demo-orders.ts';
 import { getDemoVerification } from './demo-verification.ts';
 import { news } from './news.ts';
@@ -14,9 +15,9 @@ export async function api<T>(path:string,method='GET',_body?:unknown):Promise<T>
   if(path==='/maintenance') value={sections:Object.fromEntries(Object.keys(MAINTENANCE_SECTIONS).map(key=>[key,false])),message:'',version:1,updatedAt:null};
   else if(path==='/auth/me') value={user:{id:'demo-design-user',name:'Демо-профиль',email:'design@example.test',createdAt:'2026-11-01T09:00:00.000Z'}};
   else if(path==='/quotes') value={quotes:[]};
-  else if(path==='/exchanges') value={orders:demoOrders};
+  else if(path==='/exchanges') value={orders:[...getDemoFlows().map(flow=>flow.order),...demoOrders]};
   else if(path.startsWith('/exchanges/')) {
-    const order=demoOrders.find(item=>path===`/exchanges/${item.id}`);
+    const order=[...getDemoFlows().map(flow=>flow.order),...demoOrders].find(item=>path===`/exchanges/${item.id}`);
     if(!order) throw new ApiError(404,'Демонстрационный обмен не найден.');
     value={order};
   }

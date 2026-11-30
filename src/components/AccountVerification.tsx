@@ -16,14 +16,17 @@ export function VerificationCard({verification}:{verification:VerificationState}
   <a className="button button-primary" href="#/account/verification">{done?'Открыть результат':status==='retry'?'Исправить фото':status==='pending'?'Открыть статус':'Начать проверку'}<ArrowRight size={17}/></a>
  </section>;
 }
-export function AccountVerification(_props:{verification:VerificationState}) {
+export function AccountVerification({onComplete,flowMode=false,demoFlowId}:{verification?:VerificationState;onComplete?:()=>void;flowMode?:boolean;demoFlowId?:string}) {
  const initial=getDemoVerification().status;
+ let restored:{step?:Step;documentReady?:boolean;selfieReady?:boolean;replaceOnly?:boolean}={};
+ try{if(demoFlowId){const saved=JSON.parse(sessionStorage.getItem(`tochkabit:flow-kyc:${demoFlowId}`)||'null');if(saved&&['intro','phone','document','selfie','review','success','retry'].includes(saved.step))restored=saved;}}catch{/* Demo state only. */}
  const requested=new URLSearchParams(window.location.hash.split('?')[1]||'').get('demo');
- const startingStep:Step=requested==='retry'?'retry':requested==='document'?'document':requested==='intro'?'intro':initial==='approved'?'success':initial==='pending'?'review':initial==='retry'?'retry':'intro';
+ const startingStep:Step=flowMode?(restored.step||'intro'):requested==='retry'?'retry':requested==='document'?'document':requested==='intro'?'intro':initial==='approved'?'success':initial==='pending'?'review':initial==='retry'?'retry':'intro';
  const [step,setStep]=useState<Step>(startingStep);
- const [documentReady,setDocumentReady]=useState(false);
- const [selfieReady,setSelfieReady]=useState(false);
- const [replaceOnly,setReplaceOnly]=useState(startingStep==='retry');
+ const [documentReady,setDocumentReady]=useState(restored.documentReady===true);
+ const [selfieReady,setSelfieReady]=useState(restored.selfieReady===true);
+ const [replaceOnly,setReplaceOnly]=useState(restored.replaceOnly===true||startingStep==='retry');
+ useEffect(()=>{if(!demoFlowId)return;try{sessionStorage.setItem(`tochkabit:flow-kyc:${demoFlowId}`,JSON.stringify({step,documentReady,selfieReady,replaceOnly}));}catch{/* Optional local-only state. */}},[demoFlowId,step,documentReady,selfieReady,replaceOnly]);
  const title=useRef<HTMLHeadingElement>(null);
  const first=useRef(true);
  useEffect(()=>{if(first.current){first.current=false;return;}title.current?.focus();},[step]);
@@ -72,10 +75,10 @@ export function AccountVerification(_props:{verification:VerificationState}) {
    </>:<>
     <p className="demo-kyc-lead">Демонстрационный сценарий завершён. Можно вернуться к выбранному обмену.</p>
     <div className="demo-kyc-privacy"><ShieldCheck size={21}/><p>Это результат просмотра дизайна. Реальная проверка личности не выполнялась.</p></div>
-    <a className="button button-primary" href="#/account/exchanges">К моим обменам<ArrowRight size={18}/></a>
+    {onComplete?<button className="button button-primary" onClick={onComplete}>Перейти к оплате<ArrowRight size={18}/></button>:<a className="button button-primary" href="#/account/exchanges">К моим обменам<ArrowRight size={18}/></a>}
    </>}
    {['phone','document','selfie'].includes(step)&&<button className="demo-kyc-text-button" onClick={back}><ArrowLeft size={15}/>Назад</button>}
   </div>
-  <details className="demo-kyc-preview-controls"><summary>Другие состояния интерфейса</summary><div>{[['intro','Сначала'],['review','На проверке'],['retry','Новое фото'],['success','Успешно']].map(([value,label])=><button key={value} type="button" onClick={()=>value==='intro'?reset():transition(value as Step)}>{value==='intro'&&<RotateCcw size={13}/>} {label}</button>)}</div></details>
+  {!flowMode&&<details className="demo-kyc-preview-controls"><summary>Другие состояния интерфейса</summary><div>{[['intro','Сначала'],['review','На проверке'],['retry','Новое фото'],['success','Успешно']].map(([value,label])=><button key={value} type="button" onClick={()=>value==='intro'?reset():transition(value as Step)}>{value==='intro'&&<RotateCcw size={13}/>} {label}</button>)}</div></details>}
  </section>;
 }

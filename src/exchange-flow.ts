@@ -15,5 +15,5 @@ export const exchangeStatus = {
   awaiting_payment: "Ожидает перевода", processing: "Обмен выполняется", completed: "Обмен завершён",
 };
 export const exchangeCompleted = (order: ExchangeOrder) => order.status === "completed" || Boolean(order.testResult);
-export const exchangeLink = (order: ExchangeOrder) => `#/exchange/${order.testResult ? order.testResult.alreadyVerified ? "test-verified/" : "test/" : ""}${order.id}`;
+export const exchangeLink = (order: ExchangeOrder) => order.id.startsWith("FLOW-") ? `#/exchange/flow/${order.id}` : `#/exchange/${order.testResult ? order.testResult.alreadyVerified ? "test-verified/" : "test/" : ""}${order.id}`;
 export const exchangeDate = (value: string) => new Intl.DateTimeFormat("ru-RU", { day: "2-digit", month: "short", year: "numeric", timeZone: "Europe/Moscow" }).format(new Date(value));
