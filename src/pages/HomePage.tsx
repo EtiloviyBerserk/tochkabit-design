@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, ChevronRight, Coins, Fingerprint, ShieldCheck, FileCheck2, Wallet } from "lucide-react";
+import { ArrowUpRight, ChevronRight, Coins, Fingerprint, ShieldCheck, FileCheck2, Wallet } from "lucide-react";
 import { ExchangeCalculator } from "../components/ExchangeCalculator";
 import { useAccountVerification } from "../hooks/useAccountVerification";
 import { NewsSection } from "../components/NewsSection";
@@ -36,21 +36,8 @@ const faq = [
 ];
 
 
-const networks = [
-  { name:"TRC-20", coin:"usdt", description:"USDT в сети TRON. Выбирайте этот вариант, если в кошельке получения указана сеть TRC-20." },
-  { name:"ERC-20", coin:"usdt", description:"USDT в сети Ethereum. Адрес должен поддерживать именно токен USDT ERC-20." },
-  { name:"Bitcoin", coin:"btc", description:"BTC в сети Bitcoin. Для получения нужен адрес Bitcoin-кошелька." },
-  { name:"Ethereum", coin:"eth", description:"ETH в сети Ethereum. Проверьте адрес, валюту и сеть перед переводом." },
-  { name:"TON", coin:"ton", description:"Toncoin в сети TON. Проверьте, нужен ли кошельку комментарий к переводу." },
-];
-
-function AssetIcon({code}:{code:string}) {
-  return <span className={`pl-currency-icon pl-currency-icon-${code}`} aria-hidden="true"><img src={code === "usdt" ? "/assets/currencies/usdt-round.png" : `/assets/currencies/${code}.svg`} alt="" width="48" height="48" loading="lazy"/></span>;
-}
-
 export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteInput)=>Promise<void>;authenticated:boolean}) {
   const verification=useAccountVerification(authenticated);
-  const [network,setNetwork]=useState(networks[0]);
   const [scenario,setScenario]=useState<'buy'|'sell'|'crypto'>('buy');
   const scenarioContent={buy:['Рубли — в криптовалюту','Выберите сумму в рублях, валюту и сеть вашего кошелька. Итог увидите до оформления заявки.','/buy-usdt'],sell:['Криптовалюта — в рубли','Выберите валюту отправления и получите расчёт в рублях через СБП.','/sell-usdt'],crypto:['Новая валюта. Другая сеть.','Обменивайте криптовалюту или выбирайте другую поддерживаемую сеть в калькуляторе.','#exchange']};
   const scenarioText=scenarioContent[scenario];
@@ -122,7 +109,12 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
       <div className="pl-scenario-stage" id="scenario-content"><div className="pl-scenario-copy" aria-live="polite">{(['buy','sell','crypto'] as const).map(mode=><div key={mode} className={`pl-scenario-copy-content${scenario===mode?' is-active':''}`} aria-hidden={scenario!==mode} inert={scenario!==mode}><h3>{scenarioContent[mode][0]}</h3><p>{scenarioContent[mode][1]}</p><a className="pl-button" href={scenarioContent[mode][2]}>Перейти к расчёту</a></div>)}</div><figure className="pl-device-scene"><div className="pl-device-composite" role="img" aria-label={`Телефон с мобильным калькулятором: ${scenarioText[0]}. Демо-расчёт`}><div className="pl-device-composite-inner"><div className="pl-device-display-base"/><img className="pl-device-photo" src="/images/tochkabit/phone-front-blank-v1.png" alt="" width="1024" height="1536" loading="lazy"/><img className="pl-device-header-photo" src="/images/tochkabit/phone-front-status-v2.png" alt="" width="1024" height="1536" loading="lazy"/><div className="pl-device-home-indicator"/>{(['buy','sell','crypto'] as const).map(mode=><div key={mode} className={`pl-device-screen-layer${scenario===mode?' is-active':''}`} aria-hidden="true"><iframe className="pl-device-screen" src={`/?phone-preview=1&mode=${mode}`} title={`Пример мобильного калькулятора: ${mode==='buy'?'покупка':mode==='sell'?'продажа':'обмен'}`} tabIndex={-1} aria-hidden="true" loading="eager"/></div>)}</div></div><figcaption>Пример мобильного калькулятора · демо-расчёт</figcaption></figure></div>
     </section>
 
-    <section className="pl-wrap pl-network-section" id="networks" aria-labelledby="network-title"><div><span className="pl-eyebrow">ВАЖНЫЕ ДЕТАЛИ</span><h2 id="network-title">Одна валюта.<br/><span>Разные сети.</span></h2><p>Для каждой стороны обмена выбирайте сеть соответствующего кошелька. Проверьте её до перевода.</p></div><div className="pl-network-guide"><div className="pl-network-tabs" role="group" aria-label="Выбор сети">{networks.map(item=><button type="button" key={item.name} aria-pressed={network.name===item.name} aria-controls="network-guide" onClick={()=>setNetwork(item)}>{item.name}</button>)}</div><div id="network-guide" role="region" aria-live="polite" aria-label="Справочник сетей"><AssetIcon code={network.coin}/><h3>{network.name}</h3><p>{network.description}</p><span className="pl-guide-note"><Check size={17}/>Сверьте сеть в вашем кошельке</span></div></div></section>
+    <section className="pl-wrap pl-referral-section" id="referral-program" aria-labelledby="referral-title">
+      <h2 id="referral-title">Приглашай друзей<br/>и зарабатывай</h2>
+      <p className="pl-referral-description">Делись своей ссылкой на tochkabit и получай вознаграждение по условиям реферальной программы.</p>
+      <a className="pl-button" href="/#/documents/referral">Узнать больше</a>
+      <p className="pl-referral-preview-note">Демонстрационный раздел. Реальные начисления и выплаты пока не подключены.</p>
+    </section>
 
     <section className="pl-wrap pl-transparency" aria-labelledby="transparency-title"><div className="pl-center-heading"><h2 id="transparency-title">Понятно<br/><span>на каждом этапе.</span></h2></div><div className="pl-document-grid">{[
       {Icon:Coins,title:'Курс и комиссии',text:'Смотрите итоговую сумму, сетевую комиссию и лимиты до продолжения.',href:'#exchange'},
