@@ -78,7 +78,7 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
     </section>
 
     <section className="pl-fee" aria-labelledby="fee-title">
-      <img src="/images/tochkabit/plata-fee-sbp.webp" alt="" loading="lazy" width="1672" height="941"/>
+      <img src="/images/tochkabit/plata-fee-sbp-centered.webp" alt="" loading="lazy" width="1672" height="941"/>
       <div className="pl-wrap pl-fee-copy"><strong>{fee}%</strong><h2 id="fee-title">Больше ясности.<br/><span>Меньше комиссий.</span></h2><p>Комиссия сервиса — {fee}%. Сетевую комиссию<br className="pl-desktop-break"/> и сумму к получению показываем в расчёте.</p><a className="pl-button" href="#exchange">Рассчитать обмен</a></div>
     </section>
 

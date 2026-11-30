@@ -42,3 +42,5 @@ Functional cards use clean currency brand icons and official unmodified SBP asse
 ### SBP coin edit
 
 `public/images/tochkabit/plata-fee-sbp.webp` replaces the fee-section image. Built-in image_gen precise-object-edit: replace only the emblem on the left rear Tether coin with the official multicoloured SBP symbol, projected onto the metal face; preserve foreground Bitcoin, right Tether/Ethereum, camera, pale background and empty centre. Reference: original image plus official SBP mark documented in brand SOURCES.md. Original asset retained.
+
+SBP centering refinement: `plata-fee-sbp-centered.webp`, built-in image_gen local edit. Prompt: move only the left rear coin's SBP emblem down approximately 55px to centre on the complete face; keep size, colors, geometry, horizontal position and all other scene details. Original versions retained.
