@@ -143,3 +143,72 @@
 .plata-home #how,.plata-home #exchange{scroll-margin-top:95px}
 @media(max-width:760px){.plata-home .pl-hero h1{font-size:46px;letter-spacing:-1.8px}.pl-hero:after{background:linear-gradient(180deg,#06278466 0%,transparent 17%,transparent 28%,#1137c7 49%,#1137c7)}}
 @media(max-width:359px){.plata-home .pl-hero h1{font-size:40px;letter-spacing:-1.5px}}
+
+/* Exchange is the hero's primary action, not a section below the campaign. */
+.plata-home .pl-hero:has(.pl-hero-calculator){min-height:0}
+.plata-home .pl-hero-with-exchange{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:64px;align-items:center;padding-top:112px;padding-bottom:40px;min-height:728px}
+.plata-home .pl-hero-with-exchange .pl-hero-intro{min-width:0}
+.plata-home .pl-hero-with-exchange h1{font-size:66px;letter-spacing:-2.5px;margin:24px 0;line-height:1.03}
+.plata-home .pl-hero-with-exchange p{font-size:20px;max-width:360px}
+.pl-hero-calculator{min-width:0;position:relative;z-index:2}
+.pl-hero:has(.pl-hero-calculator) .pl-hero-image{opacity:.4}
+.pl-hero:has(.pl-hero-calculator):after{background:linear-gradient(90deg,#102ecfdd,rgba(12,39,169,.35) 65%)}
+.pl-hero-commission{display:flex;align-items:center;gap:16px;color:white;margin-top:44px}
+.pl-hero-commission>strong{font-size:58px;font-weight:500;line-height:1;letter-spacing:-2.5px}
+.pl-hero-commission>span{font-size:16px;line-height:1.35}
+.pl-hero-commission small{display:block;font-size:12px;color:#dae4ff;margin-top:5px}
+.plata-home .pl-hero-with-exchange .pl-hero-note{margin-top:26px;font-size:13px}
+.plata-home .pl-process-explainer .pl-steps{margin:0;gap:42px}
+.plata-home .pl-process-explainer .pl-steps p{max-width:390px;font-size:20px}
+.plata-home .pl-process-explainer .pl-steps h3{font-size:28px}
+@media(min-width:1600px){.plata-home .pl-hero-with-exchange{min-height:780px;padding-top:135px;padding-bottom:55px}.plata-home .pl-hero-with-exchange h1{font-size:76px}}
+@media(max-width:1100px){.plata-home .pl-hero-with-exchange{gap:32px;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);padding-top:106px;min-height:700px}.plata-home .pl-hero-with-exchange h1{font-size:56px}.plata-home .pl-hero-with-exchange p{font-size:18px}.pl-hero-commission{margin-top:30px}}
+@media(max-width:760px){
+ .plata-home .pl-hero-with-exchange{display:flex;flex-direction:column;gap:22px;align-items:stretch;min-height:0;padding-top:91px;padding-bottom:24px}
+ .plata-home .pl-hero-with-exchange .pl-hero-tag{display:none}
+ .plata-home .pl-hero-with-exchange h1{font-size:32px;line-height:1.05;letter-spacing:-1.2px;margin:0 0 10px}
+ .plata-home .pl-hero-with-exchange h1 br{display:none}
+ .plata-home .pl-hero-with-exchange h1 br:first-child{display:block}
+ .plata-home .pl-hero-with-exchange p{font-size:15px;line-height:1.4;max-width:none}
+ .plata-home .pl-hero-with-exchange .pl-hero-note,.pl-hero-commission{display:none}
+ .pl-hero:has(.pl-hero-calculator) .pl-hero-image{height:100%;object-position:65% center;opacity:.25}
+ .pl-hero:has(.pl-hero-calculator):after{background:linear-gradient(180deg,#0d2cca88,#1137c7 65%)}
+ .plata-home .pl-process-explainer .pl-steps{gap:28px}.plata-home .pl-process-explainer .pl-steps h3{font-size:23px}.plata-home .pl-process-explainer .pl-steps p{font-size:17px}
+}
+@media(max-width:359px){.plata-home .pl-hero-with-exchange{gap:18px;padding-top:84px;padding-bottom:20px}.plata-home .pl-hero-with-exchange h1{font-size:29px}.plata-home .pl-hero-with-exchange p{font-size:13px}}
+/* Open menus must escape the campaign panel without clipping currencies. */
+.pl-hero:has(.pl-hero-calculator .currency-trigger[aria-expanded=true]){overflow:visible;z-index:4}
+.pl-hero:has(.pl-hero-calculator) .pl-hero-image,.pl-hero:has(.pl-hero-calculator):after{border-radius:inherit}
+@media(min-width:761px) and (max-width:1100px){.plata-home .pl-hero-with-exchange h1{font-size:clamp(38px,5.05vw,56px)}}
+@media(max-width:760px) and (max-height:740px){
+ .plata-home .pl-hero-with-exchange{padding-top:76px;gap:14px;padding-bottom:20px}
+ .plata-home .pl-hero-with-exchange h1{font-size:27px;line-height:1.04;margin-bottom:0}
+ .plata-home .pl-hero-with-exchange .pl-hero-intro>p{display:none}
+}
+
+/* Authentic brand marks instead of decorative pseudo-metal coins. */
+.plata-home .pl-currency-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;width:46px;height:46px;border-radius:50%;overflow:hidden;vertical-align:middle}
+.plata-home .pl-currency-icon img{display:block;width:59%;height:59%;object-fit:contain;filter:none}
+.plata-home .pl-currency-icon-usdt{background:#26a17b}
+.plata-home .pl-currency-icon-usdt img{width:100%;height:100%;object-fit:cover}
+.plata-home .pl-currency-icon-btc{background:#f7931a}
+.plata-home .pl-currency-icon-ton{background:#0098ea}
+.plata-home :is(.pl-currency-icon-btc,.pl-currency-icon-ton) img{filter:brightness(0) invert(1)}
+.plata-home .pl-currency-icon-eth{background:#edf0fa}
+.plata-home .pl-brand-cards .pl-direction-card{min-height:550px}
+.pl-payment-brand{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:24px;min-height:250px;padding:30px 0 40px}
+.pl-payment-brand>img{width:215px;height:auto;max-width:100%;object-fit:contain;filter:none;transform:none}
+.pl-payment-brand>span{color:#6c778a;font-size:14px;line-height:1.5}
+.pl-currency-list{list-style:none;margin:28px 0 12px;padding:0;display:grid}
+.pl-currency-list>li{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid #e8ecf2}
+.pl-currency-list>li:last-child{border-bottom:0}
+.pl-currency-list>li>span:nth-child(2){display:flex;flex-direction:column;gap:4px}
+.pl-currency-list strong{font-size:18px;line-height:1;font-weight:500;letter-spacing:-.3px}
+.pl-currency-list small{font-size:12px;color:#68768b}
+.pl-currency-list>li>span:last-child{margin-left:auto;color:#68768b;font-size:12px;text-align:right;white-space:nowrap}
+.plata-home .pl-network-guide [role=region]>.pl-currency-icon{width:62px;height:62px;margin-bottom:22px}
+.plata-home .pl-device-currencies>.pl-currency-icon{width:35px;height:35px}
+.plata-home .pl-benefits h2{font-size:22px}
+@media(max-width:1100px){.plata-home .pl-benefits h2{font-size:20px}.pl-currency-list{margin-top:24px}.pl-payment-brand>img{width:190px}}
+@media(max-width:760px){.plata-home .pl-brand-cards .pl-direction-card{min-height:480px}.pl-payment-brand{min-height:235px;padding:20px 0 35px;gap:24px}.pl-payment-brand>img{width:195px}.pl-currency-list>li{padding:14px 0;gap:12px}.pl-currency-list strong{font-size:17px}.pl-currency-list>li>span:last-child{font-size:11px}.plata-home .pl-benefits h2{font-size:19px}.plata-home .pl-currency-icon{width:42px;height:42px}}
+@media(max-width:359px){.pl-currency-list>li{gap:10px}.pl-currency-list>li>span:last-child{font-size:10px}.pl-currency-list strong{font-size:16px}.plata-home .pl-currency-icon{width:36px;height:36px}.plata-home .pl-benefits h2{font-size:17px}}

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, Check, ChevronRight, Coins, Fingerprint, Layers, ShieldCheck, Smartphone, Wallet } from "lucide-react";
+import { ArrowUpRight, Check, ChevronRight, Coins, Fingerprint, ShieldCheck, FileCheck2, Wallet } from "lucide-react";
 import { ExchangeCalculator } from "../components/ExchangeCalculator";
 import { useAccountVerification } from "../hooks/useAccountVerification";
 import { NewsSection } from "../components/NewsSection";
@@ -7,6 +7,8 @@ import { SERVICE_FEE_PERCENT } from "../exchange";
 import type { QuoteInput } from "../types";
 import "./PlataHome.css";
 const faq = [
+  ["Как проходит обмен без P2P?", "Вы оформляете заявку в сервисе без поиска контрагента и размещения P2P-ордеров. Направление, комиссии и сумму к получению проверяете перед продолжением."],
+  ["Как пройти быструю верификацию?", "Укажите телефон, загрузите паспорт и сделайте селфи в защищённой форме. Время проверки зависит от качества документов и результата проверки; иногда нужны дополнительные сведения."],
   [
     "Как работает обмен?",
     "Выберите валюты отправления и получения, укажите сумму и сети. Доступны USDT TRC-20, USDT ERC-20, BTC, ETH, TON и рубли через СБП. До продолжения калькулятор покажет комиссии и результат.",
@@ -43,7 +45,7 @@ const networks = [
 ];
 
 function AssetIcon({code}:{code:string}) {
-  return <img src={`/assets/currencies/${code}.svg`} alt="" width="48" height="48" loading="lazy"/>;
+  return <span className={`pl-currency-icon pl-currency-icon-${code}`} aria-hidden="true"><img src={code === "usdt" ? "/assets/currencies/usdt-round.png" : `/assets/currencies/${code}.svg`} alt="" width="48" height="48" loading="lazy"/></span>;
 }
 
 export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteInput)=>Promise<void>;authenticated:boolean}) {
@@ -55,21 +57,23 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
   return <main className="plata-home">
     <section className="pl-hero" aria-labelledby="home-title">
       <img className="pl-hero-image" src="/images/tochkabit/plata-hero-blue.webp" alt="" fetchPriority="high" width="1672" height="941"/>
-      <div className="pl-wrap pl-hero-inner">
-        <span className="pl-hero-tag"><span/>Рубли ↔ криптовалюта</span>
-        <h1 id="home-title">Криптовалюта.<br/>Теперь <br/>ближе.</h1>
-        <p>Покупайте, продавайте и обменивайте.<br/>Всё начинается с tochkabit.</p>
-        <a className="pl-button pl-button-white" href="#exchange">Обменять криптовалюту</a>
-        <span className="pl-hero-note">СБП · USDT · BTC · ETH · TON</span>
+      <div className="pl-wrap pl-hero-inner pl-hero-with-exchange">
+        <div className="pl-hero-intro">
+          <h1 id="home-title">Криптовалюта.<br/>Теперь <br/>ближе.</h1>
+          <p>Покупайте и продавайте через СБП.</p>
+          <div className="pl-hero-commission"><strong>{fee}%</strong><span>Комиссия сервиса<small>Комиссия сети — отдельно</small></span></div>
+          <span className="pl-hero-note">USDT · BTC · ETH · TON</span>
+        </div>
+        <div className="pl-hero-calculator"><ExchangeCalculator initialDirection="buy" onSaveQuote={onSaveQuote} authenticated={authenticated} verified={authenticated && (verification.data?.status === "approved" || Boolean(verification.data?.testVerified && verification.data?.testPreviewAvailable)) && !verification.error}/></div>
       </div>
     </section>
 
     <section className="pl-wrap pl-benefits" aria-label="Возможности обмена">
       {[
+        {Icon:ShieldCheck,title:'Обмен без P2P',text:'Без поиска контрагента и P2P-ордеров'},
+        {Icon:Fingerprint,title:'Быстрая верификация',text:'Паспорт и селфи онлайн — в одной форме'},
+        {Icon:FileCheck2,title:'Официальный обмен',text:'Условия сервиса и оформление заявки до перевода'},
         {Icon:Coins,title:`${fee}% комиссия сервиса`,text:'Комиссия сети учитывается отдельно'},
-        {Icon:Wallet,title:'Рубли через СБП',text:'Покупка и продажа криптовалюты'},
-        {Icon:Layers,title:'Ваша валюта и сеть',text:'USDT, Bitcoin, Ethereum и TON'},
-        {Icon:Smartphone,title:'Обмен онлайн',text:'Расчёт и оформление в одном месте'},
       ].map(({Icon,title,text})=><article key={title}><span className="pl-metal-icon"><Icon size={43} strokeWidth={1.35}/></span><h2>{title}</h2><p>{text}</p></article>)}
     </section>
 
@@ -78,15 +82,29 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
       <div className="pl-wrap pl-fee-copy"><strong>{fee}%</strong><h2 id="fee-title">Больше ясности.<br/><span>Меньше комиссий.</span></h2><p>Комиссия сервиса — {fee}%. Сетевую комиссию<br className="pl-desktop-break"/> и сумму к получению показываем в расчёте.</p><a className="pl-button" href="#exchange">Рассчитать обмен</a></div>
     </section>
 
-    <section className="pl-wrap pl-exchange-section" id="exchange-section" aria-labelledby="exchange-section-title">
-      <div className="pl-exchange-copy"><span className="pl-eyebrow">ВАШ ОБМЕН</span><h2 id="exchange-section-title">От рублей <br/>до крипты.<br/><span>И обратно.</span></h2><p>Выберите направление и сумму.<br/>Все условия — перед вами.</p><ol className="pl-steps" id="how"><li><span>1</span><div><h3>Рассчитайте</h3><p>Курс, сети, комиссии и итог — в калькуляторе.</p></div></li><li><span>2</span><div><h3>Подтвердите личность</h3><p>Войдите в аккаунт и пройдите проверку.</p></div></li><li><span>3</span><div><h3>Оформите обмен</h3><p>Следуйте инструкциям в заявке.</p></div></li></ol><small>Предварительный расчёт не фиксирует курс сделки.</small></div>
-      <div className="pl-exchange-card"><ExchangeCalculator initialDirection="buy" onSaveQuote={onSaveQuote} authenticated={authenticated} verified={authenticated && (verification.data?.status === "approved" || Boolean(verification.data?.testVerified && verification.data?.testPreviewAvailable)) && !verification.error}/></div>
+    <section className="pl-wrap pl-exchange-section pl-process-explainer" id="how" aria-labelledby="exchange-section-title">
+      <div className="pl-exchange-copy"><span className="pl-eyebrow">КАК ЭТО РАБОТАЕТ</span><h2 id="exchange-section-title">От рублей <br/>до крипты.<br/><span>И обратно.</span></h2><p>Три понятных шага.<br/>Все условия — перед вами.</p><small>Предварительный расчёт не фиксирует курс сделки.</small></div>
+      <ol className="pl-steps"><li><span>1</span><div><h3>Рассчитайте</h3><p>Курс, сети, комиссии и итог — в калькуляторе.</p></div></li><li><span>2</span><div><h3>Подтвердите личность</h3><p>Войдите в аккаунт и пройдите проверку.</p></div></li><li><span>3</span><div><h3>Оформите обмен</h3><p>Следуйте инструкциям в заявке.</p></div></li></ol>
     </section>
 
     <section className="pl-wrap pl-directions" id="directions" aria-labelledby="directions-title">
       <div className="pl-center-heading"><h2 id="directions-title">Один сервис.<br/>Разные возможности.</h2><p>Криптовалюта и рубли. В нужном вам направлении.</p></div>
-      <div className="pl-pair-cards"><article className="pl-direction-card pl-ruble-card"><div className="pl-sbp-illustration" aria-hidden="true"><div className="pl-sculpture-sbp"><img src="/assets/brands/sbp-blue.svg" alt="" width="90" height="90"/></div><div className="pl-sculpture-coin"><AssetIcon code="usdt"/></div></div><div><h3>Рубли через СБП</h3><p>Покупайте криптовалюту за рубли или получайте рубли на свой счёт.</p><a className="pl-text-link" href="/buy-usdt">Выбрать направление <ArrowUpRight size={20}/></a></div></article>
-      <article className="pl-direction-card pl-network-card"><div><h3>Ваша валюта.<br/>Нужная сеть.</h3><p>Выберите сеть, которую поддерживает ваш кошелёк.</p></div><div className="pl-network-coins" aria-label="USDT, Bitcoin, Ethereum, TON">{['usdt','btc','eth','ton'].map(code=><span key={code}><AssetIcon code={code}/></span>)}</div><a className="pl-text-link" href="#networks">Разобраться в сетях <ArrowUpRight size={20}/></a></article></div>
+      <div className="pl-pair-cards pl-brand-cards">
+        <article className="pl-direction-card pl-ruble-card">
+          <div className="pl-payment-brand"><img src="/assets/brands/sbp-official.svg" alt="Система быстрых платежей — СБП" width="178" height="86" loading="lazy"/><span>Рублёвые расчёты через СБП</span></div>
+          <div><h3>Рубли через СБП</h3><p>Покупайте криптовалюту за рубли или получайте рубли на свой счёт.</p><a className="pl-text-link" href="/buy-usdt">Выбрать направление <ArrowUpRight size={20}/></a></div>
+        </article>
+        <article className="pl-direction-card pl-network-card">
+          <div><h3>Ваша валюта.<br/>Нужная сеть.</h3><p>Выберите сеть, которую поддерживает ваш кошелёк.</p></div>
+          <ul className="pl-currency-list" aria-label="Поддерживаемые валюты и сети">{[
+            {code:'usdt',name:'Tether',networks:'TRC-20 · ERC-20'},
+            {code:'btc',name:'Bitcoin',networks:'Bitcoin'},
+            {code:'eth',name:'Ethereum',networks:'Ethereum'},
+            {code:'ton',name:'Toncoin',networks:'TON'},
+          ].map(item=><li key={item.code}><AssetIcon code={item.code}/><span><strong>{item.code.toUpperCase()}</strong><small>{item.name}</small></span><span>{item.networks}</span></li>)}</ul>
+          <a className="pl-text-link" href="#networks">Разобраться в сетях <ArrowUpRight size={20}/></a>
+        </article>
+      </div>
     </section>
 
     <section className="pl-wrap pl-scenarios" aria-labelledby="scenario-title">

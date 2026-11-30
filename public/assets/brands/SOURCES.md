@@ -1,3 +1,11 @@
+# СБП — официальные материалы
+
+Источник: https://sbp.nspk.ru/ (30.11.2026).
+
+- `sbp-official.svg` — оригинальный файл полного логотипа, без изменения цветов и пропорций: https://sbp.nspk.ru/storage/settings/common/logo/3637fed0-97e8-491b-8eff-9cb99e9b556a.svg
+- `sbp-official-mark.svg` — оригинальный файл знака из мобильной шапки: https://sbp.nspk.ru/storage/settings/common/logo_mobile/5e648604-f95d-472d-afe2-33b856f345ed.svg
+
+Знак и логотип не перекрашены и не деформированы. Размещение не означает партнёрство с НСПК или одобрение криптообмена.
 # Brand assets
 
 - `sbp-blue.svg`: blue/silver palette adaptation of the existing project SBP geometry at `/assets/payments/sbp.svg`; no new SBP geometry invented.
