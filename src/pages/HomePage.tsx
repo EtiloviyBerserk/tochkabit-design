@@ -110,11 +110,14 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
     </section>
 
     <section className="pl-wrap pl-referral-section" id="referral-program" aria-labelledby="referral-title">
+      <div className="pl-referral-copy">
+      <p className="pl-referral-eyebrow">Реферальная программа</p>
       <h2 id="referral-title">Приглашай друзей<br/>и зарабатывай</h2>
       <p className="pl-referral-description">Делись своей ссылкой на tochkabit и получай вознаграждение по условиям реферальной программы.</p>
       <a className="pl-button" href="/#/documents/referral">Узнать больше</a>
       <p className="pl-referral-preview-note">Демонстрационный раздел. Реальные начисления и выплаты пока не подключены.</p>
-      <img className="pl-referral-artwork" src="/images/tochkabit/referral-envelope-v1.webp" alt="" width="1440" height="810" loading="lazy" decoding="async" />
+      </div>
+      <img className="pl-referral-artwork" src="/images/tochkabit/referral-envelope-cutout-v2.webp" alt="" width="890" height="890" loading="lazy" decoding="async" />
     </section>
 
     <section className="pl-wrap pl-transparency" aria-labelledby="transparency-title"><div className="pl-center-heading"><h2 id="transparency-title">Понятно<br/><span>на каждом этапе.</span></h2></div><div className="pl-document-grid">{[
