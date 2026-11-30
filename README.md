@@ -29,8 +29,9 @@ npm run preview
 
 ## Где менять дизайн
 
-- `src/design-system.css` — общие цвета, шрифты, контейнеры, карточки, формы, навигация и обе темы.
-- `src/pages/HomePage.tsx`, `HomePage.css`, `HomeBento.css` — главная страница.
+- `src/plata-system.css` — финальное синее оформление, общие формы, шапка и подвал.
+- `src/design-system.css` — базовые общие компоненты.
+- `src/pages/HomePage.tsx`, `PlataHome.css` — главная страница.
 - `src/components/ExchangeCalculator.tsx` и `.css` — калькулятор.
 - `src/pages/DirectionPage.tsx` — покупка и продажа.
 - `src/pages/` — остальные страницы.

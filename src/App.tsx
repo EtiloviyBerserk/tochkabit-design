@@ -5,7 +5,6 @@ import { DirectionPage } from "./pages/DirectionPage";
 import { COMMERCIAL_PAGES } from "./commercial-pages";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, UserRound, X } from "lucide-react";
-import { ThemeToggle } from "./components/ThemeToggle";
 import { Brand } from "./components/Brand";
 import { captureReferral } from "./referrals";
 import { useScrollReveal } from "./hooks/useScrollReveal";
@@ -175,7 +174,7 @@ export default function App() {
     <HomePage onSaveQuote={saveQuote} authenticated={Boolean(account.user)} />
   );
   return (
-    <div className="site-ui">
+    <div className={`site-ui plata-ui${route === "/" ? " is-plata-home" : ""}`}>
       <a
         className="skip-link"
         href="#main-content"
@@ -208,7 +207,6 @@ export default function App() {
               </a>
             ))}
           </nav>
-          <ThemeToggle />
           <a
             className="header-account"
             aria-label="Личный кабинет"

@@ -1,0 +1,80 @@
+/* One visual language across the public site. Kept last in main.tsx. */
+.site-ui.plata-ui{--ds-page:#f7f8fb;--ds-panel:#fff;--ds-subtle:#f0f3f8;--ds-text:#111214;--ds-muted:#586477;--ds-line:#e0e4eb;--ds-accent:#2463ec;--ds-accent-hover:#164dcc;--ds-radius:32px;--ds-control-radius:14px;--ds-content:1200px;--ds-gutter:56px;--ds-section:100px;font-family:"Onest Variable",sans-serif;position:relative;background:#f7f8fb;color:#111214}
+html[data-theme=dark] .site-ui.plata-ui{--ds-page:#f7f8fb;--ds-panel:#fff;--ds-subtle:#f0f3f8;--ds-text:#111214;--ds-muted:#586477;--ds-line:#e0e4eb;--ds-accent:#2463ec;--ds-accent-soft:#eaf1ff;--theme-page:#f7f8fb;--theme-panel:#fff;--theme-text:#111214;--theme-text-muted:#586477;--theme-hover:#f0f3f8;--theme-border:#e0e4eb;color-scheme:light}
+.plata-ui :is(h1,h2,h3,h4){font-weight:500;letter-spacing:-.6px}
+.plata-ui .launch-banner{background:#eff3fb;color:#40536f;font-size:11px;padding:8px 16px;line-height:1.4;position:relative;z-index:51}
+.plata-ui .site-header{position:sticky;top:0;background:#fff;border:0;z-index:50;box-shadow:none}
+.plata-ui .header-inner{height:80px;gap:28px}
+.plata-ui .brand{font-size:27px;letter-spacing:-1.2px;color:#171d29}
+.plata-ui .brand-mark{width:30px;height:30px}
+.plata-ui .brand-dot{color:#2463ec}
+.plata-ui .header-nav{gap:27px;margin-left:auto}
+.plata-ui .header-nav a{font-size:15px;color:#15181c;white-space:nowrap}
+.plata-ui .header-account{background:#2463ec;border-radius:13px;padding:11px 17px;font-size:13px;font-weight:500;min-height:43px}
+.plata-ui .header-account>svg:last-child{display:none}
+.plata-ui.is-plata-home .site-header{position:absolute;top:31px;left:0;width:100%;background:transparent}
+.plata-ui.is-plata-home .brand,.plata-ui.is-plata-home .header-nav a{color:#fff}
+.plata-ui.is-plata-home .brand-mark{filter:brightness(0) invert(1)}
+.plata-ui.is-plata-home .brand-dot{color:white}
+.plata-ui.is-plata-home .header-account{border:1px solid #ffffffb3;background:transparent;color:white}
+.plata-ui.is-plata-home .header-account:hover{background:#ffffff20}
+.plata-ui.is-plata-home .menu-toggle{color:white}
+.plata-ui #main-content>.plata-home{padding-bottom:0}
+.plata-ui .site-footer{background:#fff;border-color:#e4e8ef;padding-top:65px}
+.plata-ui .footer-column h2{font-size:20px;letter-spacing:-.5px;font-weight:500}
+.plata-ui .footer-column nav a{font-size:15px;color:#4e596b}
+.plata-ui :is(.button,.cx-button){font-size:16px;min-height:52px;border-radius:13px;font-weight:500}
+.plata-ui .exchange-card.clean-exchange{background:#fff;border:0;border-radius:30px;box-shadow:0 15px 50px #1f365308;padding:30px;color:#151922;--exchange-label:#5d687a;--exchange-input-bg:#f2f5f9}
+.plata-ui .exchange-card-heading{margin-bottom:25px}
+.plata-ui .exchange-card-heading h2{font-size:30px;font-weight:500;letter-spacing:-1px;line-height:1.1;color:#111214}
+.plata-ui .exchange-brand{display:none}
+.plata-ui .exchange-mode-tabs{background:#f1f3f8;border-radius:13px;padding:4px;margin:0 0 20px;gap:4px}
+.plata-ui .exchange-mode-tabs button{font-size:13px;font-weight:500;border-radius:10px;min-height:44px}
+.plata-ui .exchange-mode-tabs button[aria-pressed=true]{background:#2463ec;color:white;box-shadow:none}
+.plata-ui .exchange-field{background:#f2f4f9;border:1px solid transparent;border-radius:20px;padding:20px}
+.plata-ui .exchange-field:focus-within{border-color:#2463ec;box-shadow:none}
+.plata-ui .exchange-field-top{gap:10px}
+.plata-ui .exchange-field-top>label,.plata-ui .field-label{font-size:13px;color:#617086}
+.plata-ui .exchange-value input,.plata-ui .exchange-value output{font-family:"Onest Variable",sans-serif;font-size:43px;font-weight:500;color:#111214;letter-spacing:-1.4px;line-height:1.15}
+.plata-ui .exchange-value output.long-result{font-size:32px}
+.plata-ui .exchange-limits,.plata-ui .exchange-result-hint{font-size:11px;color:#6b788b;line-height:1.4}
+.plata-ui .exchange-switch button{background:#fff;border:4px solid white;color:#2463ec;box-shadow:0 3px 10px #28456e0d;width:40px;height:40px}
+.plata-ui .exchange-switch{height:12px;margin-block:-6px;z-index:2}
+.plata-ui .exchange-fees{font-size:12px;margin-top:20px}
+.plata-ui .exchange-fees dt{color:#647184}
+.plata-ui .exchange-fees dd{color:#111214;font-weight:500}
+.plata-ui .exchange-fees>div{padding-block:6px}
+.plata-ui .exchange-calculation-details{font-size:12px;border-color:#e0e5ee;color:#5c6b80;margin-top:12px}
+.plata-ui .exchange-calculation-details summary{font-size:12px;min-height:42px}
+.plata-ui .exchange-submit{background:#2463ec;border-radius:13px;min-height:56px;margin-top:15px;font-size:17px;color:white}
+.plata-ui .exchange-next-step{font-size:11px;color:#657386;line-height:1.5;margin-top:15px}
+.plata-ui .exchange-market-status{background:#f0f4fb;border:1px solid #dce5f4;color:#435674}
+.plata-ui .exchange-market-status.has-error{background:#fff6f0;color:#894b2f}
+.plata-ui .currency-trigger{color:#171e29;background:transparent;min-height:44px}
+.plata-ui .currency-trigger:hover{background:#e7edf7}
+.plata-ui .currency-menu{background:white;color:#172536;border-color:#dee5ef;box-shadow:0 15px 45px #26375026}
+.plata-ui .currency-menu button{color:#172536}
+.plata-ui .currency-menu button:hover{background:#eff4fd}
+.plata-ui :is(.direction-intro,.ved-intro,.info-card,.document-page article,.news-entry,.auth-card){box-shadow:none}
+.plata-ui :is(.direction-intro h1,.ved-intro h1,.info-page h1,.news-page h1){font-size:56px;line-height:1.05;letter-spacing:-2px;font-weight:500}
+.plata-ui .direction-intro p,.plata-ui .ved-intro p{font-size:19px}
+@media(max-width:1100px){.site-ui.plata-ui{--ds-gutter:32px}.plata-ui .header-inner{gap:18px}.plata-ui .header-nav{gap:17px}.plata-ui .header-nav a{font-size:13px}.plata-ui .header-account{font-size:12px}.plata-ui .exchange-card.clean-exchange{padding:24px}.plata-ui .exchange-field{padding:17px}.plata-ui .exchange-card-heading h2{font-size:27px}}
+@media(max-width:900px){.plata-ui .header-nav{display:none}.plata-ui .header-nav.open{display:flex;position:absolute;top:74px;left:20px;right:20px;background:#fff;border:1px solid #e0e5ef;border-radius:20px;box-shadow:0 15px 40px #152d5126;padding:16px;gap:0;color:#172536}.plata-ui.is-plata-home .header-nav.open a{color:#172536}.plata-ui .header-nav.open a{padding:13px 12px;min-height:44px}.plata-ui .menu-toggle{display:flex}.plata-ui .header-account{margin-left:auto}}
+@media(max-width:760px){.site-ui.plata-ui{--ds-gutter:20px;--ds-section:64px}.plata-ui .header-inner{height:74px;gap:16px}.plata-ui .brand{font-size:25px}.plata-ui .brand-mark{width:26px;height:26px}.plata-ui .header-account{padding:10px 12px;min-height:40px;background:transparent;color:#2463ec;border:1px solid #d9e4fb}.plata-ui .header-account span{display:none}.plata-ui .header-account>svg:first-child{display:block}.plata-ui .launch-banner{font-size:10px;padding:7px 15px;line-height:1.45}.plata-ui.is-plata-home .site-header{top:28px}.plata-ui .exchange-card.clean-exchange{padding:24px;border-radius:26px}.plata-ui .exchange-card-heading h2{font-size:27px}.plata-ui .exchange-field{padding:18px}.plata-ui .exchange-value input,.plata-ui .exchange-value output{font-size:40px}.plata-ui .exchange-mode-tabs button{font-size:12px;padding-inline:8px}.plata-ui :is(.direction-intro h1,.ved-intro h1,.info-page h1,.news-page h1){font-size:40px;letter-spacing:-1.4px}.plata-ui .site-footer{padding-top:45px}}
+@media(max-width:359px){.site-ui.plata-ui{--ds-gutter:16px}.plata-ui .header-inner{gap:12px}.plata-ui .brand{font-size:22px}.plata-ui .exchange-card.clean-exchange{padding:19px}.plata-ui .exchange-field{padding:14px}.plata-ui .exchange-mode-tabs button{font-size:11px;padding-inline:6px}.plata-ui .exchange-card-heading h2{font-size:25px}}
+
+.plata-ui .clean-exchange .exchange-card-heading h2{font-size:30px;font-weight:500;letter-spacing:-1px}
+.plata-ui .clean-exchange .exchange-field{background:#f2f4f9;border-color:transparent;border-radius:20px}
+.plata-ui .clean-exchange .exchange-fees{background:transparent;border:0;padding:0;border-radius:0}
+.plata-ui .clean-exchange .exchange-fees>div{font-size:13px;padding:9px 0}
+.plata-ui .clean-exchange .exchange-value input,.plata-ui .clean-exchange .exchange-value output{font-family:"Onest Variable",sans-serif;font-weight:500}
+.plata-ui.is-plata-home .header-account{background:#1747ca80;backdrop-filter:blur(12px)}
+@media(max-width:760px){.plata-ui .clean-exchange .exchange-card-heading h2{font-size:26px}.plata-ui .clean-exchange .exchange-mode-tabs button{font-size:12px}}
+@media(max-width:359px){.plata-ui .clean-exchange .exchange-card-heading h2{font-size:23px}.plata-ui .clean-exchange .exchange-mode-tabs button{font-size:11px}}
+
+/* Saved/system dark preference must not hide branding in the light redesign. */
+html[data-theme=dark] .plata-ui :is(.site-header,.site-footer) .brand{color:#171d29}
+html[data-theme=dark] .plata-ui :is(.site-header,.site-footer) .brand-mark{filter:none}
+html[data-theme=dark] .plata-ui :is(.site-header,.site-footer) .brand-dot{color:#2463ec}
+html[data-theme=dark] .plata-ui.is-plata-home .site-header .brand,html[data-theme=dark] .plata-ui.is-plata-home .site-header .brand-dot{color:#fff}
+html[data-theme=dark] .plata-ui.is-plata-home .site-header .brand-mark{filter:brightness(0) invert(1)}
