@@ -96,12 +96,14 @@ html[data-theme=dark] .plata-ui.is-plata-home .site-header .brand-mark{filter:br
 .plata-ui .clean-exchange .exchange-value input,.plata-ui .clean-exchange .exchange-value output{font-size:39px;font-weight:500;line-height:1.1;letter-spacing:-1.2px;color:#101824}
 .plata-ui .clean-exchange .exchange-value output.long-result{font-size:28px}
 .plata-ui .clean-exchange .exchange-field :is(.exchange-limits,.exchange-result-hint){margin:4px 0 0;font-size:10px;line-height:1.35}
-.plata-ui .clean-exchange .currency-trigger{padding:7px 9px;min-height:48px;border:1px solid #e4eaf4;background:#f7f9fd;border-radius:14px;box-shadow:none;gap:8px}
-.plata-ui .clean-exchange .currency-trigger:hover,.plata-ui .clean-exchange .currency-trigger[aria-expanded=true]{background:#eaf1ff;border-color:#cad9f7}
+.plata-ui .clean-exchange .currency-trigger{padding:7px 9px;min-height:48px;border:0;background:transparent;border-radius:8px;box-shadow:none;gap:8px}
+.plata-ui .clean-exchange .currency-trigger:hover,.plata-ui .clean-exchange .currency-trigger[aria-expanded=true]{background:transparent;color:#2463ec}
+.plata-ui .clean-exchange .currency-trigger:focus-visible{outline:2px solid #2463ec;outline-offset:3px}
+.plata-ui .clean-exchange .currency-trigger>.asset-icon{background:none;border:0}
 .plata-ui .clean-exchange .currency-trigger strong{font-family:inherit;font-size:16px;font-weight:500}
 .plata-ui .clean-exchange .currency-trigger small{font-size:10px}
 .plata-ui .clean-exchange .currency-trigger>.asset-icon{width:31px;height:31px}
-.plata-ui .clean-exchange .currency-trigger>.asset-icon>img{width:21px;height:21px}
+.plata-ui .clean-exchange .currency-trigger>.asset-icon>img{width:100%;height:100%;object-fit:contain;visibility:visible;filter:none}
 .plata-ui .clean-exchange .exchange-switch{height:0;margin:0}
 .plata-ui .clean-exchange .exchange-switch button{right:0;top:-17px;height:34px;width:34px;background:white;border:1px solid #dfe6f2;border-radius:50%;color:#2463ec;box-shadow:none}
 .plata-ui .clean-exchange .exchange-switch button>svg{width:16px;height:16px}
