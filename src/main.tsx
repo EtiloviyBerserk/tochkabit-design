@@ -5,7 +5,10 @@ import './index.css'
 import App from './App.tsx'
 import { PhoneCalculatorPreview } from './components/PhoneCalculatorPreview'
 import { startMetrika } from './metrika.ts'
-const phonePreview = new URLSearchParams(window.location.search).get('phone-preview') === '1'
+const previewParams = new URLSearchParams(window.location.search)
+const phonePreview = previewParams.get('phone-preview') === '1'
+const requestedPhoneMode = previewParams.get('mode')
+const phoneMode = requestedPhoneMode === 'sell' || requestedPhoneMode === 'crypto' ? requestedPhoneMode : 'buy'
 const stopMetrika = phonePreview ? () => {} : startMetrika()
 if (import.meta.hot) import.meta.hot.dispose(stopMetrika)
 import './theme.css'
@@ -19,6 +22,6 @@ if (import.meta.hot) import.meta.hot.dispose(stopTrafficTracking)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MaintenanceProvider>{phonePreview ? <PhoneCalculatorPreview /> : <App />}</MaintenanceProvider>
+    <MaintenanceProvider>{phonePreview ? <PhoneCalculatorPreview mode={phoneMode}/> : <App />}</MaintenanceProvider>
   </StrictMode>,
 )

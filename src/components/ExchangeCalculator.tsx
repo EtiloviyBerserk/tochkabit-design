@@ -24,14 +24,14 @@ function ExchangeCalculatorContent({
   onSaveQuote: (quote: QuoteInput) => Promise<void>;
   authenticated: boolean;
   verified?: boolean;
-  initialDirection?: "buy" | "sell";
+  initialDirection?: "buy" | "sell" | "crypto";
 }) {
   const { market, error: marketError, loading: marketLoading } = useMarketRates();
   const [inputAsset, setInputAsset] = useState<Asset>(initialDirection === "buy" ? "RUB" : "USDT");
-  const [outputAsset, setOutputAsset] = useState<Asset>(initialDirection === "buy" ? "USDT" : "RUB");
+  const [outputAsset, setOutputAsset] = useState<Asset>(initialDirection === "buy" ? "USDT" : initialDirection === "crypto" ? "BTC" : "RUB");
   const [inputNetwork, setInputNetwork] = useState<string | null>(initialDirection === "buy" ? null : "TRC20");
-  const [outputNetwork, setOutputNetwork] = useState<string | null>(initialDirection === "buy" ? "TRC20" : null);
-  const [amount, setAmount] = useState(initialDirection === "buy" ? "500" : initialDirection === "sell" ? "10" : "1");
+  const [outputNetwork, setOutputNetwork] = useState<string | null>(initialDirection === "buy" ? "TRC20" : initialDirection === "crypto" ? "Bitcoin" : null);
+  const [amount, setAmount] = useState(initialDirection === "buy" ? "500" : initialDirection === "sell" || initialDirection === "crypto" ? "10" : "1");
   const method = "СБП";
   const fiat = inputAsset === "RUB" || outputAsset === "RUB";
   const [touched, setTouched] = useState(false);

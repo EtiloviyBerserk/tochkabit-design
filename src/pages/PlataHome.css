@@ -71,8 +71,15 @@
 .pl-device-composite{position:relative;width:min(100%,430px);aspect-ratio:2/3;container-type:inline-size;overflow:clip}
 .pl-device-composite-inner{position:absolute;left:0;top:0;width:1024px;height:1536px;transform-origin:0 0;transform:scale(calc(100cqw / 1024px))}
 .pl-device-photo{display:block;width:1024px;height:1536px;max-width:none}
-/* 390×780 viewport mapped to (238,251), (780,180), (743,1340), (184,1358) in the 1024×1536 phone asset. */
-.pl-device-screen{position:absolute;left:0;top:0;width:390px;height:780px;border:0;background:#fff;pointer-events:none;transform-origin:0 0;transform:matrix3d(1.297325555,-0.2033785208,0,-0.0001184846599,-0.07712625795,1.36095863,0,-4.291026476e-05,0,0,1,0,238,251,0,1);border-radius:10px 10px 32px 32px}
+/* Straight-on display: uniform scale only, no rotation or projective distortion. */
+.pl-device-display-base{position:absolute;left:180px;top:58px;width:668px;height:1422px;border-radius:100px;background:#fff;z-index:2}
+.pl-device-photo{position:relative;z-index:1}
+.pl-device-camera-photo{position:absolute;left:0;top:0;width:1024px;height:1536px;max-width:none;z-index:3;clip-path:inset(74px 416px 1403px 416px round 42px)}
+.pl-device-status{position:absolute;left:220px;right:220px;top:85px;display:flex;justify-content:space-between;align-items:center;font-size:29px;font-weight:600;line-height:1;color:#111;z-index:3}
+.pl-device-status>span:last-child{display:flex;align-items:center;gap:8px}
+.pl-device-status svg{width:31px;height:31px;stroke-width:2.4}
+.pl-device-home-indicator{position:absolute;left:392px;bottom:78px;width:240px;height:9px;border-radius:8px;background:#111;z-index:3}
+.pl-device-screen{position:absolute;left:184px;top:170px;width:390px;height:745px;border:0;background:#fff;pointer-events:none;transform-origin:0 0;transform:scale(1.6769230769);z-index:3}
 .pl-device-scene figcaption{font-size:11px;line-height:1.5;color:#65738a;text-align:center;margin:8px 0 0}
 .plata-home .pl-network-section{padding-block:80px 100px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;scroll-margin-top:100px}
 .plata-home .pl-network-section>div>p{max-width:470px;margin-top:26px}
