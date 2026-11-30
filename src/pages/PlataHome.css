@@ -228,21 +228,8 @@
 .plata-home .pl-bank-speed>strong{font-size:88px;font-weight:500;line-height:1;letter-spacing:-5px}
 .plata-home .pl-bank-speed>span{font-size:25px;line-height:1.3}
 .plata-home .pl-bank-speed small{display:block;font-size:11px;color:#65738a;margin-top:5px}
-.plata-home .pl-bank-phone-scene{height:260px;position:relative;overflow:hidden;margin:4px -36px 0;background:radial-gradient(ellipse at 50% 100%,#e5edff,transparent 70%)}
-.plata-home .pl-bank-phone{position:absolute;top:18px;left:50%;transform:translateX(-50%) rotate(-7deg);width:265px;height:420px;border:6px solid #273244;border-radius:41px;background:#fafcff;box-shadow:0 0 0 2px #b8c3d1,6px 6px 0 3px #9daab9,14px 20px 30px #1e3c7226;padding:17px 17px 22px;display:flex;flex-direction:column;align-items:center}
-.plata-home .pl-bank-phone-island{height:20px;width:77px;background:#17202c;position:absolute;top:10px;left:50%;transform:translateX(-50%);border-radius:16px}
-.plata-home .pl-bank-phone-status{width:100%;display:flex;justify-content:space-between;font-size:9px;font-weight:600;color:#222b3a;margin-bottom:30px}
-.plata-home .pl-bank-phone-brand{display:flex;align-items:center;gap:7px;font-size:16px;font-weight:600;color:#24314a;margin-bottom:22px}
-.plata-home .pl-bank-phone-brand img{width:20px;height:20px}
-.plata-home .pl-bank-phone-check{width:57px;height:57px;background:#e7f4ec;color:#35815c;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
-.plata-home .pl-bank-phone>strong{font-size:19px;font-weight:500;letter-spacing:-.5px;color:#253852}
-.plata-home .pl-bank-phone>p{font-size:10px;color:#8793a6;margin:6px 0 18px}
-.plata-home .pl-bank-phone-receipt{display:flex;align-items:center;gap:10px;padding:13px 10px;border:1px solid #e5eaf2;border-radius:13px;width:100%;background:#fff}
-.plata-home .pl-bank-phone-receipt>img{width:26px;height:30px;object-fit:contain}
-.plata-home .pl-bank-phone-receipt>span{font-size:10px;color:#465d7d}
-.plata-home .pl-bank-phone-receipt small{display:block;color:#9ba6b8;font-size:8px;margin-top:4px}
-.plata-home .pl-bank-phone-receipt>svg{margin-left:auto;color:#6c9b80;flex-shrink:0}
-.plata-home .pl-bank-phone-home{width:70px;height:3px;background:#43526a;border-radius:5px;position:absolute;bottom:10px}
+.plata-home .pl-bank-phone-scene{position:relative;aspect-ratio:1454/800;overflow:hidden;margin:4px -36px 0;background:#fff}
+.plata-home .pl-bank-phone-mockup{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 .plata-home .pl-bank-card .pl-bank-description{font-size:15px;line-height:1.65;margin:22px 0;color:#65738a;max-width:none}
 .plata-home .pl-bank-action{width:100%;display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;padding:17px 20px;min-height:54px;margin-top:auto}
 .plata-home :is(.pl-bank-card,.pl-trust-card) .pl-bank-disclosure{font-size:12px;line-height:1.6;color:#65738a;margin:15px 0 0;max-width:none}
@@ -274,7 +261,7 @@
 @media(max-width:760px){
  .plata-home .pl-bank-trust-grid{grid-template-columns:1fr;gap:20px}
  .plata-home :is(.pl-bank-card,.pl-trust-card){padding:26px}
- .plata-home .pl-bank-phone-scene{margin-inline:-26px;height:260px}
+ .plata-home .pl-bank-phone-scene{margin-inline:-26px}
  .plata-home .pl-bank-brand{margin-bottom:24px}
  .plata-home .pl-bank-speed>strong{font-size:78px}
  .plata-home .pl-bank-action{font-size:12px;padding:15px 12px}

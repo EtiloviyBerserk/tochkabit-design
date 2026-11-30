@@ -94,13 +94,8 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
           <div className="pl-bank-brand"><img src="/assets/brands/sbp-official.svg" alt="Система быстрых платежей — СБП" width="145" height="70" loading="lazy"/><span>Рубли через СБП</span></div>
           <h3>Зачисление по СБП</h3>
           <div className="pl-bank-speed"><strong>10</strong><span>секунд<small>Целевой срок зачисления</small></span></div>
-          <div className="pl-bank-phone-scene" aria-label="Иллюстрация демонстрационного зачисления через СБП">
-            <div className="pl-bank-phone"><div className="pl-bank-phone-island"/><div className="pl-bank-phone-status"><span>9:41</span><span>••• ▰</span></div>
-              <div className="pl-bank-phone-brand"><img src="/brand/mark.svg" alt=""/>tochkabit.</div>
-              <div className="pl-bank-phone-check"><Check size={29}/></div><strong>Рубли зачислены</strong><p>На ваш счёт через СБП</p>
-              <div className="pl-bank-phone-receipt"><img src="/assets/brands/sbp-official-mark.svg" alt=""/><span>Зачисление<small>Демонстрация интерфейса</small></span><Check size={17}/></div>
-              <span className="pl-bank-phone-home"/>
-            </div>
+          <div className="pl-bank-phone-scene">
+            <img className="pl-bank-phone-mockup" src="/images/tochkabit/sbp-transfer-phone-user-reference.png" alt="Макап телефона: способ перевода, выбран СБП" width="1454" height="878" loading="lazy"/>
           </div>
           <p className="pl-bank-description">Получайте рубли на свой счёт — без поиска контрагента и P2P-ордеров.</p>
           <a className="pl-button pl-bank-action" href="/sell-usdt">Получить рубли через СБП <ArrowUpRight size={19}/></a>
