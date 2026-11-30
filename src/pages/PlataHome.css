@@ -62,9 +62,12 @@
 .pl-network-coins img{width:53px;height:53px;filter:grayscale(1)}
 .plata-home .pl-scenarios{padding-block:65px 85px}
 .pl-scenario-tabs{display:flex;justify-content:center;gap:12px;margin-bottom:45px}
-.plata-home .pl-scenario-tabs button{font:inherit;font-size:18px;color:#15181d;border:1px solid #dfe2ea;background:transparent;border-radius:40px;padding:13px 26px;cursor:pointer}
+.plata-home .pl-scenario-tabs button{font:inherit;font-size:18px;color:#15181d;border:1px solid #dfe2ea;background:transparent;border-radius:40px;padding:13px 26px;cursor:pointer;transition:background-color .22s,color .22s,border-color .22s}
 .plata-home .pl-scenario-tabs button[aria-pressed=true]{background:#2463ec;color:white;border-color:#2463ec}
 .pl-scenario-stage{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;min-height:530px;overflow:hidden}
+.pl-scenario-copy{display:grid;align-items:center;min-width:0}
+.pl-scenario-copy-content{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(9px);transition:opacity .24s ease,transform .36s cubic-bezier(.2,.7,.2,1),visibility 0s .36s}
+.pl-scenario-copy-content.is-active{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .plata-home .pl-scenario-copy h3{font-size:42px;line-height:1.12;font-weight:500;letter-spacing:-1.5px;max-width:390px}
 .plata-home .pl-scenario-copy p{max-width:390px;margin:22px 0 32px}
 .pl-device-scene{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;min-width:0}
@@ -77,7 +80,9 @@
 /* Photographic iOS header; the calculator remains a separate, straight mobile viewport. */
 .pl-device-header-photo{position:absolute;left:0;top:0;width:1024px;height:1536px;max-width:none;z-index:3;clip-path:inset(0 0 1366px 0);mask-image:linear-gradient(#000 0,#000 140px,transparent 170px)}
 .pl-device-home-indicator{position:absolute;left:392px;bottom:78px;width:240px;height:9px;border-radius:8px;background:#111;z-index:3}
-.pl-device-screen{position:absolute;left:184px;top:170px;width:390px;height:745px;border:0;background:#fff;pointer-events:none;transform-origin:0 0;transform:scale(1.6769230769);z-index:3}
+.pl-device-screen-layer{position:absolute;left:184px;top:170px;width:654px;height:1250px;overflow:hidden;pointer-events:none;z-index:3;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s ease,transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s}
+.pl-device-screen-layer.is-active{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.pl-device-screen{position:absolute;left:0;top:0;width:390px;height:745px;border:0;background:#fff;pointer-events:none;transform-origin:0 0;transform:scale(1.6769230769)}
 .pl-device-scene figcaption{font-size:11px;line-height:1.5;color:#65738a;text-align:center;margin:8px 0 0}
 .plata-home .pl-network-section{padding-block:80px 100px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;scroll-margin-top:100px}
 .plata-home .pl-network-section>div>p{max-width:470px;margin-top:26px}
@@ -265,3 +270,7 @@
 @media(max-width:1100px){.plata-home .pl-bank-brand img{width:110px;height:50px}.plata-home .pl-bank-speed>strong{font-size:68px}.plata-home .pl-bank-speed>span{font-size:22px}}
 @media(max-width:760px){.plata-home .pl-bank-visual{gap:14px}.plata-home .pl-bank-phone-scene{border-radius:23px}.plata-home .pl-bank-speed>strong{font-size:68px}}
 @media(max-width:359px){.plata-home .pl-bank-brand img{width:105px;height:50px}.plata-home .pl-bank-speed>strong{font-size:62px}.plata-home .pl-bank-speed small{font-size:10px}.plata-home .pl-bank-phone-scene{border-radius:21px}}
+
+@media(prefers-reduced-motion:reduce){
+ .plata-home .pl-scenario-tabs button,.pl-scenario-copy-content,.pl-device-screen-layer{transition:none!important;transform:none!important}
+}
