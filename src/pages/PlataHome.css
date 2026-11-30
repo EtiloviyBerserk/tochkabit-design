@@ -74,10 +74,8 @@
 /* Straight-on display: uniform scale only, no rotation or projective distortion. */
 .pl-device-display-base{position:absolute;left:180px;top:58px;width:668px;height:1422px;border-radius:100px;background:#fff;z-index:2}
 .pl-device-photo{position:relative;z-index:1}
-.pl-device-camera-photo{position:absolute;left:0;top:0;width:1024px;height:1536px;max-width:none;z-index:3;clip-path:inset(74px 416px 1403px 416px round 42px)}
-.pl-device-status{position:absolute;left:220px;right:220px;top:85px;display:flex;justify-content:space-between;align-items:center;font-size:29px;font-weight:600;line-height:1;color:#111;z-index:3}
-.pl-device-status>span:last-child{display:flex;align-items:center;gap:8px}
-.pl-device-status svg{width:31px;height:31px;stroke-width:2.4}
+/* Photographic iOS header; the calculator remains a separate, straight mobile viewport. */
+.pl-device-header-photo{position:absolute;left:0;top:0;width:1024px;height:1536px;max-width:none;z-index:3;clip-path:inset(0 0 1366px 0);mask-image:linear-gradient(#000 0,#000 140px,transparent 170px)}
 .pl-device-home-indicator{position:absolute;left:392px;bottom:78px;width:240px;height:9px;border-radius:8px;background:#111;z-index:3}
 .pl-device-screen{position:absolute;left:184px;top:170px;width:390px;height:745px;border:0;background:#fff;pointer-events:none;transform-origin:0 0;transform:scale(1.6769230769);z-index:3}
 .pl-device-scene figcaption{font-size:11px;line-height:1.5;color:#65738a;text-align:center;margin:8px 0 0}
