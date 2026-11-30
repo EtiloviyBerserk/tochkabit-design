@@ -103,15 +103,13 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
           <p className="pl-bank-disclosure">10 секунд — целевой срок после подтверждения выплаты. Фактический срок зависит от банка. В демоверсии переводы не выполняются.</p>
         </article>
         <article className="pl-trust-card">
-          <span className="pl-trust-eyebrow"><ShieldCheck size={17}/> Принципы безопасности</span>
-          <h3>Обмен с вниманием<br/>к безопасности</h3>
-          <p className="pl-trust-intro">Персональные данные, проверка личности и происхождение средств.</p>
+          <h3>О безопасности обмена</h3>
           <div className="pl-trust-items">{[
-            {Icon:FileCheck2,title:'152-ФЗ',label:'Персональные данные',copy:'Политика обработки, цели и условия использования данных.',href:'/#/documents/privacy'},
-            {Icon:Fingerprint,title:'KYC/AML',label:'Личность и операции',copy:'Проверка клиента и правила противодействия незаконным операциям.',href:'/#/documents/aml'},
-            {Icon:ShieldCheck,title:'Чистая криптовалюта',label:'Происхождение средств',copy:'Концепция KYT-проверки адресов и оценки рисков перед обменом.',href:'/#/documents/kyc-kyt'},
-          ].map(({Icon,title,copy,href})=><a href={href} className="pl-trust-item" key={title}><span className="pl-trust-item-icon"><Icon size={24} strokeWidth={1.5}/></span><div><h4>{title}</h4><p>{copy}</p></div><ArrowUpRight size={17}/></a>)}</div>
-          <a className="pl-text-link pl-trust-action" href="/#/documents/kyc-kyt">Как устроены проверки <ArrowUpRight size={19}/></a>
+            {title:'Персональные данные',copy:'Условия обработки и хранения данных · 152-ФЗ',href:'/#/documents/privacy'},
+            {title:'Проверка личности',copy:'Как проходит верификация · KYC/AML',href:'/#/documents/aml'},
+            {title:'Проверка криптовалюты',copy:'Оценка происхождения средств · KYT',href:'/#/documents/kyc-kyt'},
+          ].map(({title,copy,href})=><a href={href} className="pl-trust-item" key={title}><div><h4>{title}</h4><p>{copy}</p></div></a>)}</div>
+          <a className="pl-trust-action" href="/#/documents/terms">Документы и правила</a>
           <p className="pl-bank-disclosure">Концепция рабочей версии. Документы — проекты; реальные KYC/AML/KYT-проверки в демо не выполняются.</p>
         </article>
       </div>
