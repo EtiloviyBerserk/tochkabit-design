@@ -65,7 +65,7 @@ function ExchangeCalculatorContent({
   let rateText = "—";
   if (market) { try { rateText = pairRate(inputAsset,outputAsset,market); } catch { /* Unsupported pair stays unavailable. */ } }
   const result = preview
-    ? formatUnits(preview.output, ASSETS[outputAsset].decimals)
+    ? formatUnits(preview.output, ASSETS[outputAsset].decimals, outputAsset === "USDT" ? 2 : ASSETS[outputAsset].decimals)
     : "—";
   const range = rule?{min:BigInt(rule.min_minor),max:BigInt(rule.max_minor)}:limits(inputAsset);
   const unavailable=rule?.enabled===0;
@@ -148,7 +148,7 @@ function ExchangeCalculatorContent({
         <div className="exchange-amounts">
           <div className="exchange-field exchange-send">
             <div className="exchange-field-top"><label htmlFor="exchange-amount">Отправляете</label><CurrencyPicker label="Валюта отправления" value={inputChoice} excluded={outputChoice} onChange={chooseInput}/></div>
-            <div className="exchange-value"><input id="exchange-amount" value={amount} onChange={e=>{if(!isAmountInput(e.target.value))return;setAmount(e.target.value);setTouched(true);}} onBlur={()=>setTouched(true)} inputMode="decimal" maxLength={24} autoComplete="off" aria-invalid={Boolean(validationError)} aria-describedby="exchange-error exchange-limits"/></div>
+            <div className="exchange-value"><input id="exchange-amount" value={amount} onChange={e=>{const value=e.target.value;if(!isAmountInput(value)||(inputAsset==="USDT"&&(value.split(/[.,]/)[1]?.length||0)>2))return;setAmount(value);setTouched(true);}} onBlur={()=>setTouched(true)} inputMode="decimal" maxLength={24} autoComplete="off" aria-invalid={Boolean(validationError)} aria-describedby="exchange-error exchange-limits"/></div>
             <p className="exchange-limits" id="exchange-limits">Лимиты: {rangeText}</p>
           </div>
           <div className="exchange-switch"><button type="button" aria-label="Поменять направление обмена" onClick={swap}><ArrowDownUp size={19}/></button></div>
