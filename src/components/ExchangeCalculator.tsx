@@ -3,7 +3,7 @@ import { useMarketRates } from "../hooks/useMarketRates";
 import { useEffect,useRef, useState } from "react";
 import type { SubmitEvent } from "react";
 import { ArrowDownUp, ArrowRight, RefreshCw, Info, ShieldCheck, ChevronDown } from "lucide-react";
-import { formatUnits, SERVICE_FEE_PERCENT, isAmountInput } from "../exchange";
+import { formatUnits, isAmountInput } from "../exchange";
 import { ASSETS, calculatePair, previewPair, limits, pairRate } from "../market";
 import type { Asset, PairInput } from "../market";
 import type { QuoteInput } from "../types";
@@ -161,7 +161,7 @@ function ExchangeCalculatorContent({
         <div className="exchange-error" id="exchange-error" aria-live="polite">{validationError||saveError}{validationError&&preview&&preview.amount<range.min&&<button type="button" className="exchange-use-minimum" onClick={()=>setAmount(formatUnits(range.min,ASSETS[inputAsset].decimals).replace(/\s/g,""))}>Указать минимум</button>}</div>
         {!market&&<div className={`exchange-market-status${marketError?" has-error":""}`} role="status"><Info size={16}/><div><strong>{marketError&&!marketLoading?"Курс временно недоступен":"Получаем актуальный курс…"}</strong><span>{marketError&&!marketLoading?"Повторите расчёт, чтобы увидеть сумму к получению.":"Сумма появится после загрузки котировки."}</span></div>{marketError&&<button type="button" onClick={retryRates} disabled={marketLoading} aria-label={marketLoading?"Обновляем курс":"Обновить курс"}><RefreshCw size={16}/></button>}</div>}
         {unavailable&&<p className="exchange-unavailable" role="status">Направление временно недоступно. Выберите другую пару.</p>}
-        <dl className="exchange-fees"><div className="exchange-summary-rate"><dt>Курс</dt><dd>{rateText}</dd></div><div><dt>Комиссия сервиса</dt><dd>{SERVICE_FEE_PERCENT.toLocaleString("ru-RU")}%{preview?` · ${preview.serviceFeeText}`:""}</dd></div><div><dt>{outputAsset==="RUB"?"Комиссия отправки":"Комиссия сети получения"}</dt><dd>{networkFeeText}</dd></div></dl>
+        <dl className="exchange-fees"><div className="exchange-summary-rate"><dt>Курс</dt><dd>{rateText}</dd></div><div><dt>{outputAsset==="RUB"?"Комиссия отправки":"Комиссия сети получения"}</dt><dd>{networkFeeText}</dd></div></dl>
         <details className="exchange-calculation-details"><summary>О расчёте и комиссиях <ChevronDown size={14}/></summary><div><p className="exchange-network-note">{inputAsset==="RUB"?"Комиссия сети получения учтена в итоге.":outputAsset==="RUB"?"Комиссия отправки зависит от токена и сети. Точную сумму покажет кошелёк перед переводом.":"Комиссия отправки оплачивается в кошельке. Комиссия получения учтена в итоге."}</p><p>Демонстрационные курсы для проверки дизайна. Предварительный расчёт не фиксирует курс сделки.</p></div></details>
         <button type="submit" className="button button-primary exchange-submit" disabled={saving||unavailable||!market}>{saving?"Продолжаем…":"Продолжить"}<ArrowRight size={18}/></button>
         <p className="exchange-next-step"><ShieldCheck size={13}/><span>{authenticated?verified?"Далее — подтверждение обмена. Аккаунт верифицирован.":"Далее — подтверждение обмена и проверка личности.":"Далее — вход и проверка личности. Сумма и валюты сохранятся."}</span></p>
