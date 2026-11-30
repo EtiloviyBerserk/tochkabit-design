@@ -52,7 +52,7 @@ export function ReferralProgram() {
     } catch (failure) { setError(errorMessage(failure)); }
     finally { setSaving(false); }
   };
-  const feedUrl = new URL("/api/monitoring/rates.xml", window.location.origin).href;
+  const feedUrl = "Недоступен в дизайн-превью";
   return (
     <div className="referral-program" aria-busy={loading}>
       <p className="referral-description">Приглашайте друзей по своей ссылке. Регистрации по приглашению учитываются в вашем аккаунте.</p>
@@ -71,7 +71,7 @@ export function ReferralProgram() {
             <div><strong>{data.activeInvitedCount}</strong><span>Клиентов с заявками</span></div><span aria-hidden="true">→</span>
             <div><strong>{data.completedExchangeCount}</strong><span>Завершённых обменов</span></div>
           </section>
-          <p className="referral-note">Всего заявок приглашённых клиентов: {data.exchangeCount}. Ожидают подтверждения начисления: {formatReferralRub(data.pendingMinor)}. Показатели получены из реальных регистраций и заявок, тестовые сценарии в них не включаются.</p>
+          <p className="referral-note">Всего заявок приглашённых клиентов: {data.exchangeCount}. Ожидают подтверждения начисления: {formatReferralRub(data.pendingMinor)}. В дизайн-превью показаны демонстрационные значения; реальные регистрации и начисления не выполняются.</p>
           <section className="referral-panel"><h2>Как считается вознаграждение</h2><p>Ставка {data.referralPercent}% применяется к комиссии сервиса, а не ко всей сумме обмена. При текущей комиссии сервиса 0% вознаграждение по новым обменам составляет 0 ₽. Ранее подтверждённые начисления сохраняются.</p><p>Регистрация учитывается, если приглашённый клиент создаёт новый аккаунт по вашей ссылке. Начисление должно быть подтверждено после исполнения обмена; создание заявки и прохождение проверки сами по себе не дают вознаграждения.</p><a className="text-link" href="#/documents/referral">Условия реферальной программы <ArrowUpRight size={16} /></a></section>
           <section className="referral-withdrawal" aria-label="Вывод реферальных средств">
             <div><span>Доступно к выводу</span><strong>{formatReferralRub(data.availableMinor)}</strong></div>
@@ -109,7 +109,7 @@ export function ReferralProgram() {
         <h2>XML для мониторингов</h2>
         <p>Коды валют, направления обмена, курсы, комиссии и лимиты в одном файле.</p>
         <div className="referral-link-row"><input aria-label="Адрес XML-фида" readOnly value={feedUrl} onFocus={(e) => e.currentTarget.select()} /><button className="button button-secondary" onClick={() => void copy(feedUrl, "xml")}><Copy size={17} />Адрес фида</button></div>
-        <a className="button button-primary referral-download" href="/api/monitoring/rates.xml?download=1" download="tochkabit-rates.xml"><Download size={18} />Скачать XML</a>
+        <button className="button button-primary referral-download" disabled><Download size={18} />Скачать XML · демо</button>
         <p className="referral-note">Файл подходит для настройки интеграции. Курсы берутся из текущего калькулятора; реальные котировки и резервы ещё не подключены, поэтому резервы в XML равны нулю.</p>
       </section>
       <p className="referral-note">Ставка — {data ? data.referralPercent.toLocaleString("ru-RU") : "20"}% от комиссии сервиса. Начисление вознаграждений и вывод средств пока не подключены. Созданные ранее ссылки сохраняют действие при изменении уникального имени.</p>

@@ -10,7 +10,14 @@ export async function api<T>(path:string,method='GET',_body?:unknown):Promise<T>
   if(method!=='GET') throw new ApiError(403,'Это дизайн-превью. Регистрация, отправка заявок и платежи отключены.','DESIGN_PREVIEW');
   let value:unknown;
   if(path==='/maintenance') value={sections:Object.fromEntries(Object.keys(MAINTENANCE_SECTIONS).map(key=>[key,false])),message:'',version:1,updatedAt:null};
-  else if(path==='/auth/me') value={user:null};
+  else if(path==='/auth/me') value={user:{id:'demo-design-user',name:'Демо-профиль',email:'design@example.test',createdAt:'2026-11-01T09:00:00.000Z'}};
+  else if(path==='/quotes') value={quotes:[]};
+  else if(path==='/exchanges') value={orders:[]};
+  else if(path==='/account/verification') value={status:'required',reason:'',verificationAvailable:false,testPreviewAvailable:false,testVerified:false};
+  else if(path==='/account/mfa') value={enabled:false,available:false,recoveryCodesRemaining:0};
+  else if(path==='/account/security') value={sessions:[],events:[]};
+  else if(path==='/account/referrals') value={pendingMinor:'0',activeInvitedCount:0,exchangeCount:0,completedExchangeCount:0,code:'design-demo',alias:null,invitedCount:0,earnedMinor:'0',availableMinor:'0',withdrawalsEnabled:false,withdrawalRequestsEnabled:false,withdrawalRequests:[],currency:'RUB',referralPercent:0,referralBasis:'service_fee'};
+  else if(/^\/account\/referrals\/accruals\?page=[1-9]\d*$/.test(path)) value={items:[],total:0,page:1,pageSize:20};
   else if(path==='/directions') value={items:[]};
   else if(path==='/articles') value={items:news};
   else if(path.startsWith('/articles/')) {

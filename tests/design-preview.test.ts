@@ -10,9 +10,13 @@ test('preview never sends data to any backend',async()=>{
   for(const path of ['/auth/register','/auth/login','/quotes','/exchanges','/inquiries','/ved/requests','/account/verification']){
    await assert.rejects(api(path,'POST',{private:'must stay local'}),e=>e instanceof ApiError&&e.status===403&&e.code==='DESIGN_PREVIEW');
   }
-  assert.deepEqual(await api('/auth/me'),{user:null});
+  const {user}=await api<{user:{id:string;email:string}}>('/auth/me');assert.equal(user.id,'demo-design-user');assert.equal(user.email,'design@example.test');
+  assert.deepEqual(await api('/quotes'),{quotes:[]});
+  assert.deepEqual(await api('/exchanges'),{orders:[]});
   const articles=await api<{items:unknown[]}>('/articles');assert.ok(articles.items.length);
-  await assert.rejects(api('/account/verification'),e=>e instanceof ApiError&&e.status===403);
+  const verification=await api<{status:string;verificationAvailable:boolean;testPreviewAvailable:boolean}>('/account/verification');assert.equal(verification.status,'required');assert.equal(verification.verificationAvailable,false);assert.equal(verification.testPreviewAvailable,false);
+  for(const method of ['POST','PATCH','PUT','DELETE']) await assert.rejects(api('/account/profile',method,{name:'Private'}),e=>e instanceof ApiError&&e.status===403);
+  await assert.rejects(api('/admin/users'),e=>e instanceof ApiError&&e.status===403);
  }finally{globalThis.fetch=original;}
 });
 test('demo quote remains calculable and explicitly labelled as Demo',async()=>{

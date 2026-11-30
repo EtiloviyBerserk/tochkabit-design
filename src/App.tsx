@@ -149,8 +149,7 @@ export default function App() {
           user={account.user}
           onNameChange={account.saveName}
           onLogout={async () => {
-            await account.logout();
-            window.location.assign("/#/account/login");
+            window.location.assign("/");
           }}
           onRefresh={account.refresh}
         />
@@ -186,7 +185,7 @@ export default function App() {
         Перейти к содержимому
       </a>
       <p className="launch-banner">
-        Дизайн-превью TochkaBit · Курсы демонстрационные. Регистрация, заявки и платежи отключены.
+        Дизайн-превью TochkaBit · Кабинет открыт без входа. Профиль и курсы демонстрационные; заявки и платежи отключены.
       </p>
       <header className="site-header">
         <div className="container header-inner">

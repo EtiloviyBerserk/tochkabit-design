@@ -120,9 +120,9 @@ export function AccountPage({
             onClick={() => void action(onLogout)}
           >
             <LogOut size={17} />
-            {busy ? "Подождите…" : "Выйти из аккаунта"}
+            {busy ? "Подождите…" : "На главную"}
           </button>
-          <p>История и профиль сохраняются в вашем аккаунте.</p>
+          <p>Демо-профиль для просмотра дизайна. Данные не сохраняются.</p>
         </aside>
         <section className="account-content">
           <div className="account-heading">
@@ -187,8 +187,8 @@ export function AccountPage({
                 <ExchangeOrders recent onCount={setOrderCount} key={referralRevision} />
               </div>
               <p className="notice">
-                Курсы новых обменов поступают с Rapira. Сохранённые условия
-                доступны в истории; выполнение перевода отражается в статусе обмена.
+                В дизайн-превью используются демонстрационные курсы.
+                Реальные обмены и переводы отключены.
               </p>
             </>
           )}
@@ -312,7 +312,7 @@ export function AccountPage({
                 <p className="account-caption" role="status">
                   {saved
                     ? "Имя сохранено в вашем аккаунте."
-                    : "Изменения сохраняются после перезагрузки."}
+                    : "В дизайн-превью изменения не сохраняются."}
                 </p>
               </form>
             </div>
