@@ -102,10 +102,11 @@
 .plata-home .pl-document-grid p{font-size:16px;line-height:1.4;color:#667083;margin:12px 0 20px}
 .pl-document-grid>a>svg:last-child{margin-top:auto;color:#2463eb}
 .pl-support-band{background:#2055e4;color:#fff;overflow:hidden;border-radius:28px}
-.pl-support-inner{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;min-height:480px;padding-block:70px}
-.plata-home .pl-support-inner h2{color:white}
-.plata-home .pl-support-inner p{color:#e2eaff;margin:24px 0 30px;max-width:420px}
-.pl-support-symbol{width:min(100%,430px);justify-self:center}
+.pl-support-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding-block:44px}
+.plata-home .pl-support-inner h2{color:white;font-size:48px;line-height:1.1;letter-spacing:-1.5px}
+.plata-home .pl-support-inner p{color:#e2eaff;font-size:18px;margin:16px 0 22px;max-width:420px}
+.plata-home .pl-support-inner .pl-button{min-height:52px;padding:14px 24px;font-size:17px}
+.pl-support-symbol{width:min(100%,300px);justify-self:center}
 .pl-support-symbol img{display:block;width:100%;height:auto}
 .plata-home .pl-business{padding-block:120px;text-align:center}
 .plata-home .pl-business p{margin:28px auto;max-width:650px}
@@ -132,7 +133,7 @@
 .plata-home .pl-faq details p{font-size:18px;line-height:1.6;max-width:780px;margin:0 50px 25px 0;color:#536075}
 .pl-faq>.pl-text-link{margin-top:30px}
 @media(min-width:1600px){.plata-home .pl-hero{min-height:880px}.plata-home .pl-hero-inner{padding-top:175px}.plata-home .pl-hero h1{font-size:96px}}
-@media(max-width:1100px){.plata-home .pl-wrap{width:calc(100% - 64px)}.plata-home h2{font-size:52px}.plata-home .pl-hero h1{font-size:72px;max-width:540px}.plata-home .pl-hero{min-height:760px}.plata-home .pl-hero-inner{padding-top:145px}.plata-home .pl-exchange-section{gap:32px}.plata-home .pl-exchange-copy h2{font-size:54px}.plata-home .pl-benefits h2{font-size:20px}.plata-home .pl-benefits p{font-size:16px}.plata-home .pl-direction-card{padding:30px;min-height:520px}.pl-network-coins span{width:85px;height:110px}.pl-network-coins img{width:40px;height:40px}.pl-document-grid{gap:12px}.pl-document-grid>a{padding:22px}.plata-home .pl-document-grid h3{font-size:20px}.pl-support-inner{gap:40px}.pl-support-symbol{width:min(100%,360px)}.plata-home .pl-direction-card h3{font-size:30px}}
+@media(max-width:1100px){.plata-home .pl-wrap{width:calc(100% - 64px)}.plata-home h2{font-size:52px}.plata-home .pl-hero h1{font-size:72px;max-width:540px}.plata-home .pl-hero{min-height:760px}.plata-home .pl-hero-inner{padding-top:145px}.plata-home .pl-exchange-section{gap:32px}.plata-home .pl-exchange-copy h2{font-size:54px}.plata-home .pl-benefits h2{font-size:20px}.plata-home .pl-benefits p{font-size:16px}.plata-home .pl-direction-card{padding:30px;min-height:520px}.pl-network-coins span{width:85px;height:110px}.pl-network-coins img{width:40px;height:40px}.pl-document-grid{gap:12px}.pl-document-grid>a{padding:22px}.plata-home .pl-document-grid h3{font-size:20px}.pl-support-inner{gap:40px}.pl-support-symbol{width:min(100%,260px)}.plata-home .pl-direction-card h3{font-size:30px}}
 @media(max-width:760px){
  .plata-home .pl-wrap{width:calc(100% - 40px)}.plata-home h2{font-size:42px;letter-spacing:-1.5px}.plata-home p{font-size:18px}.plata-home .pl-button{min-height:57px;font-size:17px;padding:15px 24px}
  .plata-home .pl-hero{min-height:890px;border-radius:0 0 22px 22px;background:#1137c7}.pl-hero-image{height:440px;object-position:95% center}.pl-hero:after{background:linear-gradient(180deg,transparent 28%,#1137c7 49%,#1137c7)}.plata-home .pl-hero-inner{padding-top:380px;padding-bottom:36px}.plata-home .pl-hero h1{font-size:54px;line-height:1.02;letter-spacing:-1.9px;margin:23px 0}.plata-home .pl-hero h1 br:nth-child(2){display:none}.plata-home .pl-hero p{font-size:18px;max-width:340px}.pl-hero-tag{font-size:13px;padding:7px 12px}.pl-hero .pl-button{margin-top:28px}.pl-hero-note{font-size:12px;margin-top:25px}
@@ -143,7 +144,7 @@
  .plata-home .pl-scenarios{padding-block:45px 55px}.pl-scenario-tabs{gap:7px;margin-bottom:30px}.plata-home .pl-scenario-tabs button{font-size:15px;padding:12px 21px;min-height:46px}.pl-scenario-stage{grid-template-columns:1fr;gap:25px}.plata-home .pl-scenario-copy h3{font-size:34px;letter-spacing:-1px}.plata-home .pl-scenario-copy p{margin:18px 0 26px;font-size:18px;max-width:none}.pl-device-composite{width:min(100%,360px)}
 
  .plata-home .pl-transparency{padding-block:40px 60px}.pl-document-grid{grid-template-columns:1fr 1fr;gap:12px}.pl-document-grid>a{min-height:260px;padding:20px;border-radius:22px}.plata-home .pl-document-grid h3{font-size:19px;letter-spacing:-.6px;overflow-wrap:anywhere}.plata-home .pl-document-grid p{font-size:14px;line-height:1.45}.pl-document-grid>a>svg:first-child{margin-bottom:24px}
- .pl-support-inner{grid-template-columns:1fr;gap:34px;padding-block:60px;min-height:0}.pl-support-symbol{width:min(100%,280px)}.plata-home .pl-support-inner h2{font-size:44px}.plata-home .pl-support-inner p{margin-block:22px 28px}
+ .pl-support-inner{grid-template-columns:1fr;gap:22px;padding-block:36px}.pl-support-symbol{width:min(100%,180px)}.plata-home .pl-support-inner h2{font-size:32px;letter-spacing:-1px}.plata-home .pl-support-inner p{font-size:16px;margin-block:14px 20px}.plata-home .pl-support-inner .pl-button{min-height:48px;font-size:16px}
  .plata-home .pl-business{padding-block:75px}.plata-home .pl-business h2{font-size:38px}.plata-home .pl-business p{font-size:18px}.plata-home .home-news{padding-block:20px 55px}.plata-home .news-heading h2{font-size:36px;line-height:1.1}.plata-home .pl-faq{padding-block:45px 70px}.plata-home .pl-faq>h2{font-size:38px;margin-bottom:28px}.pl-faq summary{font-size:19px;padding:22px 0}.plata-home .pl-faq details p{font-size:16px;margin-right:10px}
 }
 @media(max-width:359px){.plata-home .pl-wrap{width:calc(100% - 32px)}.plata-home .pl-hero h1{font-size:46px}.plata-home h2{font-size:36px}.plata-home .pl-hero{min-height:875px}.plata-home .pl-hero-inner{padding-top:370px}.plata-home .pl-hero p{font-size:16px}.plata-home .pl-button{font-size:16px;padding-inline:20px}.plata-home .pl-direction-card{padding:24px}.pl-network-coins span{width:73px;height:100px}.pl-network-coins img{width:35px;height:35px}.pl-sculpture-sbp{width:130px;height:140px}.pl-sculpture-coin{width:115px;height:115px}.plata-home .pl-scenario-tabs button{padding-inline:17px}.pl-document-grid>a{padding:16px}.plata-home .pl-document-grid h3{font-size:18px}}
