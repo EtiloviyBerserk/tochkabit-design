@@ -174,7 +174,7 @@ export default function App() {
     <HomePage onSaveQuote={saveQuote} authenticated={Boolean(account.user)} />
   );
   return (
-    <div className={`site-ui plata-ui${route === "/" ? " is-plata-home" : ""}`}>
+    <div className={`site-ui plata-ui${route === "/" ? " is-plata-home" : " is-plata-page"}`}>
       <a
         className="skip-link"
         href="#main-content"

@@ -44,3 +44,9 @@ Functional cards use clean currency brand icons and official unmodified SBP asse
 `public/images/tochkabit/plata-fee-sbp.webp` replaces the fee-section image. Built-in image_gen precise-object-edit: replace only the emblem on the left rear Tether coin with the official multicoloured SBP symbol, projected onto the metal face; preserve foreground Bitcoin, right Tether/Ethereum, camera, pale background and empty centre. Reference: original image plus official SBP mark documented in brand SOURCES.md. Original asset retained.
 
 SBP centering refinement: `plata-fee-sbp-centered.webp`, built-in image_gen local edit. Prompt: move only the left rear coin's SBP emblem down approximately 55px to centre on the complete face; keep size, colors, geometry, horizontal position and all other scene details. Original versions retained.
+
+## Inner-page rollout
+
+`src/pages/PlataPages.css` is loaded last, scoped to `.is-plata-page`, and excluded from admin. Blue editorial introductions, white panels, consistent headings, controls, focus states and status colours apply to buy/sell, business payments, support, partners, news/articles, service documents, login/register, all cabinet modules and exchange/verification/confirmation screens. Direction descriptions now sit below the calculator hero; monetary and submission handlers are unchanged.
+
+Verification: public routes checked at 1280, 390 and 320 px. Cabinet routes and confirmation checked locally with synthetic user data; no live KYC or payment performed. The temporary local QA entry was removed before release. Public design preview keeps API writes blocked and registration disabled.

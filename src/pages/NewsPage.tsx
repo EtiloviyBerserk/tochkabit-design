@@ -15,7 +15,7 @@ export function NewsPage() {
   const articles = news.filter(article => category === "Все" || article.category === category);
   return <main className="container news-page">
     <div className="page-breadcrumb"><a href="/">Главная</a><span>/</span>Новости</div>
-    <h1>Новости и полезное</h1><p className="news-page-intro">Изменения в tochkabit, инструкции по обмену и материалы для бизнеса.</p>
+    <header className="pl-page-heading"><h1>Новости и полезное</h1><p className="news-page-intro">Изменения в tochkabit, инструкции по обмену и материалы для бизнеса.</p></header>
     <div className="news-filters" role="group" aria-label="Темы публикаций">{["Все", ...new Set(news.map(article => article.category))].map(value => <button type="button" key={value} aria-pressed={category === value} onClick={() => setCategory(value)}>{value}</button>)}</div>
     {loading && <p role="status">Загружаем статьи…</p>}{error && <p role="alert">{error}</p>}
     <div className="news-archive">{articles.map(article => <NewsCard key={article.slug} article={article} headingLevel={2} />)}</div>

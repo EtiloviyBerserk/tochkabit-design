@@ -9,6 +9,7 @@ if (import.meta.hot) import.meta.hot.dispose(stopMetrika)
 import './theme.css'
 import './design-system.css'
 import './plata-system.css'
+import './pages/PlataPages.css'
 import { startTrafficTracking } from './traffic.ts'
 
 const stopTrafficTracking = startTrafficTracking()
