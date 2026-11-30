@@ -59,9 +59,9 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
       <img className="pl-hero-image" src="/images/tochkabit/plata-hero-blue.webp" alt="" fetchPriority="high" width="1672" height="941"/>
       <div className="pl-wrap pl-hero-inner pl-hero-with-exchange">
         <div className="pl-hero-intro">
-          <h1 id="home-title">Криптовалюта.<br/>Теперь <br/>ближе.</h1>
-          <p>Покупайте и продавайте через СБП.</p>
-          <div className="pl-hero-commission"><strong>{fee}%</strong><span>Комиссия сервиса<small>Комиссия сети — отдельно</small></span></div>
+          <h1 id="home-title">Безопасный<br/>обмен криптовалюты</h1>
+          <p>Без P2P</p>
+          <div className="pl-hero-commission"><strong>{fee}%</strong><span>Без комиссии сервиса<small>Обмен по курсу</small><small>Комиссия сети — отдельно</small></span></div>
           <span className="pl-hero-note">USDT · BTC · ETH · TON</span>
         </div>
         <div className="pl-hero-calculator"><ExchangeCalculator initialDirection="buy" onSaveQuote={onSaveQuote} authenticated={authenticated} verified={authenticated && (verification.data?.status === "approved" || Boolean(verification.data?.testVerified && verification.data?.testPreviewAvailable)) && !verification.error}/></div>
