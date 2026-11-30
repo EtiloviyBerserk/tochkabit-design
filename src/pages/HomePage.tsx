@@ -114,6 +114,7 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
       <p className="pl-referral-description">Делись своей ссылкой на tochkabit и получай вознаграждение по условиям реферальной программы.</p>
       <a className="pl-button" href="/#/documents/referral">Узнать больше</a>
       <p className="pl-referral-preview-note">Демонстрационный раздел. Реальные начисления и выплаты пока не подключены.</p>
+      <img className="pl-referral-artwork" src="/images/tochkabit/referral-envelope-v1.webp" alt="" width="1440" height="810" loading="lazy" decoding="async" />
     </section>
 
     <section className="pl-wrap pl-transparency" aria-labelledby="transparency-title"><div className="pl-center-heading"><h2 id="transparency-title">Понятно<br/><span>на каждом этапе.</span></h2></div><div className="pl-document-grid">{[
