@@ -95,7 +95,7 @@ export function HomePage({onSaveQuote,authenticated}:{onSaveQuote:(quote:QuoteIn
           <h3>Зачисление по СБП</h3>
           <div className="pl-bank-speed"><strong>10</strong><span>секунд<small>Целевой срок зачисления</small></span></div>
           <div className="pl-bank-phone-scene">
-            <img className="pl-bank-phone-mockup" src="/images/tochkabit/sbp-transfer-phone-user-reference.png" alt="Макап телефона: способ перевода, выбран СБП" width="1454" height="878" loading="lazy"/>
+            <img className="pl-bank-phone-mockup" src="/images/tochkabit/sbp-transfer-phone-restored-v2.png" alt="Макап телефона: способ перевода, выбран СБП" width="1613" height="975" loading="lazy"/>
           </div>
           <p className="pl-bank-description">Получайте рубли на свой счёт — без поиска контрагента и P2P-ордеров.</p>
           <a className="pl-button pl-bank-action" href="/sell-usdt">Получить рубли через СБП <ArrowUpRight size={19}/></a>
